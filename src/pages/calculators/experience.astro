@@ -655,3 +655,25 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
     updateCalculator();
 
 </script>
+
+<style is:global>
+    @media (max-width: 767px) {
+        main:has(#xp-chart) { min-width: 0; }
+        main:has(#xp-chart) header { margin-bottom: 1.5rem; }
+        main:has(#xp-chart) header h1 { font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+        main:has(#xp-chart) section.bg-surface, main:has(#xp-chart) section > div.bg-surface { padding: 1rem; min-width: 0; }
+        main:has(#xp-chart) section label { min-width: 0; }
+        main:has(#xp-chart) section input:not([type="range"]), main:has(#xp-chart) section select, main:has(#xp-chart) section button { min-height: 44px; max-width: 100%; }
+        main:has(#xp-chart) section input:not([type="range"]), main:has(#xp-chart) section select { font-size: 16px; min-width: 0; }
+        main:has(#xp-chart) section .overflow-x-auto, main:has(#xp-chart) section .overflow-auto { max-width: 100%; }
+        main:has(#xp-chart) section table { white-space: nowrap; }
+        main:has(#xp-chart) section table th:not(:last-child), main:has(#xp-chart) section table td:not(:last-child) { padding-right: 0.75rem; }
+        main:has(#xp-chart) section table th, main:has(#xp-chart) section table td { font-size: 0.8125rem; }
+        main:has(#xp-chart) section .tabular-nums { overflow-wrap: anywhere; }
+        main:has(#xp-chart) #xp-chart { max-width: 100%; }
+        main:has(#xp-chart) .relative:has(> #xp-chart) { height: 280px; min-width: 0; }
+        main:has(#xp-chart) section .bg-background.rounded-xl { padding: 1rem; min-width: 0; }
+        main:has(#xp-chart) section .bg-background.rounded-xl > p:last-child { font-size: 1.25rem; overflow-wrap: anywhere; }
+        main:has(#xp-chart) section table { min-width: 460px; }
+    }
+</style>

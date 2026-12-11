@@ -101,3 +101,23 @@ const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
     milestone.addEventListener('click',()=>{const m=nextMilestone(Number(current.value));if(m){target.value=String(m.level);update();}});
     update();
 </script>
+
+<style is:global>
+    @media (max-width: 767px) {
+        main:has(#results) { min-width: 0; }
+        main:has(#results) header { margin-bottom: 1.5rem; }
+        main:has(#results) header h1 { font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+        main:has(#results) section.bg-surface, main:has(#results) section > div.bg-surface { padding: 1rem; min-width: 0; }
+        main:has(#results) section label { min-width: 0; }
+        main:has(#results) section input:not([type="range"]), main:has(#results) section select, main:has(#results) section button { min-height: 44px; max-width: 100%; }
+        main:has(#results) section input:not([type="range"]), main:has(#results) section select { font-size: 16px; min-width: 0; }
+        main:has(#results) section .overflow-x-auto, main:has(#results) section .overflow-auto { max-width: 100%; }
+        main:has(#results) section table { white-space: nowrap; }
+        main:has(#results) section table th:not(:last-child), main:has(#results) section table td:not(:last-child) { padding-right: 0.75rem; }
+        main:has(#results) section table th, main:has(#results) section table td { font-size: 0.8125rem; }
+        main:has(#results) section .tabular-nums { overflow-wrap: anywhere; }
+        main:has(#results) #results > div { padding: 0.875rem; }
+        main:has(#results) #results > div > p:last-child { font-size: 1.125rem; overflow-wrap: anywhere; }
+        main:has(#results) section table { min-width: 400px; }
+    }
+</style>
