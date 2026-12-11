@@ -1,0 +1,74 @@
+[
+    {
+        "grade": 1,
+        "rarity": "Common",
+        "coin": 50,
+        "exp": 8
+    },
+    {
+        "grade": 2,
+        "rarity": "Magic",
+        "coin": 60,
+        "exp": 9
+    },
+    {
+        "grade": 3,
+        "rarity": "Superior",
+        "coin": 80,
+        "exp": 11
+    },
+    {
+        "grade": 4,
+        "rarity": "Rare",
+        "coin": 100,
+        "exp": 13
+    },
+    {
+        "grade": 5,
+        "rarity": "Elite",
+        "coin": 120,
+        "exp": 15
+    },
+    {
+        "grade": 6,
+        "rarity": "Epic",
+        "coin": 150,
+        "exp": 17
+    },
+    {
+        "grade": 7,
+        "rarity": "Legendary",
+        "coin": 190,
+        "exp": 20
+    },
+    {
+        "grade": 8,
+        "rarity": "Eternal",
+        "coin": 240,
+        "exp": 25
+    },
+    {
+        "grade": 9,
+        "rarity": "Mythical",
+        "coin": 300,
+        "exp": 30
+    },
+    {
+        "grade": 10,
+        "rarity": "Exotic",
+        "coin": 370,
+        "exp": 37
+    },
+    {
+        "grade": 11,
+        "rarity": "Transcend",
+        "coin": 500,
+        "exp": 50
+    },
+    {
+        "grade": 12,
+        "rarity": "Primordial",
+        "coin": 800,
+        "exp": 80
+    }
+]
