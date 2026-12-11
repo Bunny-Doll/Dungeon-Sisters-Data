@@ -4,1126 +4,1287 @@
     "damage": "200000000",
     "costItemId": 102,
     "costItemCount": 2000,
-    "requiredMaster": 30
+    "requiredMaster": 30,
+    "requiredTotalSwordLevel": 173
   },
   {
     "level": 2,
     "damage": "240000000",
     "costItemId": 102,
     "costItemCount": 2500,
-    "requiredMaster": 30
+    "requiredMaster": 30,
+    "requiredTotalSwordLevel": 173
   },
   {
     "level": 3,
     "damage": "288000000",
     "costItemId": 102,
     "costItemCount": 3000,
-    "requiredMaster": 30
+    "requiredMaster": 30,
+    "requiredTotalSwordLevel": 173
   },
   {
     "level": 4,
     "damage": "345600000",
     "costItemId": 102,
     "costItemCount": 3500,
-    "requiredMaster": 30
+    "requiredMaster": 30,
+    "requiredTotalSwordLevel": 173
   },
   {
     "level": 5,
     "damage": "414720000",
     "costItemId": 132,
     "costItemCount": 100,
-    "requiredMaster": 30
+    "requiredMaster": 30,
+    "requiredTotalSwordLevel": 173
   },
   {
     "level": 6,
     "damage": "497664000",
     "costItemId": 102,
     "costItemCount": 4000,
-    "requiredMaster": 35
+    "requiredMaster": 35,
+    "requiredTotalSwordLevel": 197
   },
   {
     "level": 7,
     "damage": "597196800",
     "costItemId": 102,
     "costItemCount": 4500,
-    "requiredMaster": 35
+    "requiredMaster": 35,
+    "requiredTotalSwordLevel": 197
   },
   {
     "level": 8,
     "damage": "716636160",
     "costItemId": 102,
     "costItemCount": 5000,
-    "requiredMaster": 35
+    "requiredMaster": 35,
+    "requiredTotalSwordLevel": 197
   },
   {
     "level": 9,
     "damage": "859963392",
     "costItemId": 102,
     "costItemCount": 5500,
-    "requiredMaster": 35
+    "requiredMaster": 35,
+    "requiredTotalSwordLevel": 197
   },
   {
     "level": 10,
     "damage": "1031956070",
     "costItemId": 132,
     "costItemCount": 180,
-    "requiredMaster": 35
+    "requiredMaster": 35,
+    "requiredTotalSwordLevel": 197
   },
   {
     "level": 11,
     "damage": "2063912140",
     "costItemId": 102,
     "costItemCount": 5900,
-    "requiredMaster": 40
+    "requiredMaster": 40,
+    "requiredTotalSwordLevel": 220
   },
   {
     "level": 12,
     "damage": "2476694568",
     "costItemId": 102,
     "costItemCount": 6300,
-    "requiredMaster": 40
+    "requiredMaster": 40,
+    "requiredTotalSwordLevel": 220
   },
   {
     "level": 13,
     "damage": "2972033481",
     "costItemId": 102,
     "costItemCount": 6700,
-    "requiredMaster": 40
+    "requiredMaster": 40,
+    "requiredTotalSwordLevel": 220
   },
   {
     "level": 14,
     "damage": "3566440177",
     "costItemId": 102,
     "costItemCount": 7100,
-    "requiredMaster": 40
+    "requiredMaster": 40,
+    "requiredTotalSwordLevel": 220
   },
   {
     "level": 15,
     "damage": "4279728212",
     "costItemId": 132,
     "costItemCount": 250,
-    "requiredMaster": 40
+    "requiredMaster": 40,
+    "requiredTotalSwordLevel": 220
   },
   {
     "level": 16,
     "damage": "5135673854",
     "costItemId": 102,
     "costItemCount": 7500,
-    "requiredMaster": 45
+    "requiredMaster": 45,
+    "requiredTotalSwordLevel": 247
   },
   {
     "level": 17,
     "damage": "6162808624",
     "costItemId": 102,
     "costItemCount": 7900,
-    "requiredMaster": 45
+    "requiredMaster": 45,
+    "requiredTotalSwordLevel": 247
   },
   {
     "level": 18,
     "damage": "7395370348",
     "costItemId": 102,
     "costItemCount": 8300,
-    "requiredMaster": 45
+    "requiredMaster": 45,
+    "requiredTotalSwordLevel": 247
   },
   {
     "level": 19,
     "damage": "8874444417",
     "costItemId": 102,
     "costItemCount": 8700,
-    "requiredMaster": 45
+    "requiredMaster": 45,
+    "requiredTotalSwordLevel": 247
   },
   {
     "level": 20,
     "damage": "10649333300",
     "costItemId": 132,
     "costItemCount": 320,
-    "requiredMaster": 45
+    "requiredMaster": 45,
+    "requiredTotalSwordLevel": 247
   },
   {
     "level": 21,
     "damage": "42597333200",
     "costItemId": 102,
     "costItemCount": 9100,
-    "requiredMaster": 50
+    "requiredMaster": 50,
+    "requiredTotalSwordLevel": 274
   },
   {
     "level": 22,
     "damage": "51116799840",
     "costItemId": 102,
     "costItemCount": 9500,
-    "requiredMaster": 50
+    "requiredMaster": 50,
+    "requiredTotalSwordLevel": 274
   },
   {
     "level": 23,
     "damage": "61340159808",
     "costItemId": 102,
     "costItemCount": 9900,
-    "requiredMaster": 50
+    "requiredMaster": 50,
+    "requiredTotalSwordLevel": 274
   },
   {
     "level": 24,
     "damage": "73608191769",
     "costItemId": 102,
     "costItemCount": 10300,
-    "requiredMaster": 50
+    "requiredMaster": 50,
+    "requiredTotalSwordLevel": 274
   },
   {
     "level": 25,
     "damage": "88329830122",
     "costItemId": 132,
     "costItemCount": 390,
-    "requiredMaster": 50
+    "requiredMaster": 50,
+    "requiredTotalSwordLevel": 274
   },
   {
     "level": 26,
     "damage": "105995796146",
     "costItemId": 102,
     "costItemCount": 10700,
-    "requiredMaster": 60
+    "requiredMaster": 60,
+    "requiredTotalSwordLevel": 334
   },
   {
     "level": 27,
     "damage": "127194955375",
     "costItemId": 102,
     "costItemCount": 11100,
-    "requiredMaster": 60
+    "requiredMaster": 60,
+    "requiredTotalSwordLevel": 334
   },
   {
     "level": 28,
     "damage": "152633946450",
     "costItemId": 102,
     "costItemCount": 11500,
-    "requiredMaster": 60
+    "requiredMaster": 60,
+    "requiredTotalSwordLevel": 334
   },
   {
     "level": 29,
     "damage": "183160735740",
     "costItemId": 102,
     "costItemCount": 11900,
-    "requiredMaster": 60
+    "requiredMaster": 60,
+    "requiredTotalSwordLevel": 334
   },
   {
     "level": 30,
     "damage": "219792882888",
     "costItemId": 132,
     "costItemCount": 460,
-    "requiredMaster": 60
+    "requiredMaster": 60,
+    "requiredTotalSwordLevel": 334
   },
   {
     "level": 31,
     "damage": "1098964414440",
     "costItemId": 102,
     "costItemCount": 12300,
-    "requiredMaster": 75
+    "requiredMaster": 75,
+    "requiredTotalSwordLevel": 436
   },
   {
     "level": 32,
     "damage": "1318757297328",
     "costItemId": 102,
     "costItemCount": 12700,
-    "requiredMaster": 75
+    "requiredMaster": 75,
+    "requiredTotalSwordLevel": 436
   },
   {
     "level": 33,
     "damage": "1582508756793",
     "costItemId": 102,
     "costItemCount": 13100,
-    "requiredMaster": 75
+    "requiredMaster": 75,
+    "requiredTotalSwordLevel": 436
   },
   {
     "level": 34,
     "damage": "1899010508151",
     "costItemId": 102,
     "costItemCount": 13500,
-    "requiredMaster": 75
+    "requiredMaster": 75,
+    "requiredTotalSwordLevel": 436
   },
   {
     "level": 35,
     "damage": "2278812609781",
     "costItemId": 132,
     "costItemCount": 520,
-    "requiredMaster": 75
+    "requiredMaster": 75,
+    "requiredTotalSwordLevel": 436
   },
   {
     "level": 36,
     "damage": "2734575131737",
     "costItemId": 102,
     "costItemCount": 13900,
-    "requiredMaster": 80
+    "requiredMaster": 80,
+    "requiredTotalSwordLevel": 472
   },
   {
     "level": 37,
     "damage": "3281490158084",
     "costItemId": 102,
     "costItemCount": 14300,
-    "requiredMaster": 80
+    "requiredMaster": 80,
+    "requiredTotalSwordLevel": 472
   },
   {
     "level": 38,
     "damage": "3937788189700",
     "costItemId": 102,
     "costItemCount": 14700,
-    "requiredMaster": 80
+    "requiredMaster": 80,
+    "requiredTotalSwordLevel": 472
   },
   {
     "level": 39,
     "damage": "4725345827640",
     "costItemId": 102,
     "costItemCount": 15100,
-    "requiredMaster": 80
+    "requiredMaster": 80,
+    "requiredTotalSwordLevel": 472
   },
   {
     "level": 40,
     "damage": "5670414993168",
     "costItemId": 132,
     "costItemCount": 580,
-    "requiredMaster": 80
+    "requiredMaster": 80,
+    "requiredTotalSwordLevel": 472
   },
   {
     "level": 41,
     "damage": "34022489959008",
     "costItemId": 102,
     "costItemCount": 15500,
-    "requiredMaster": 90
+    "requiredMaster": 90,
+    "requiredTotalSwordLevel": 544
   },
   {
     "level": 42,
     "damage": "40826987950809",
     "costItemId": 102,
     "costItemCount": 15900,
-    "requiredMaster": 90
+    "requiredMaster": 90,
+    "requiredTotalSwordLevel": 544
   },
   {
     "level": 43,
     "damage": "48992385540970",
     "costItemId": 102,
     "costItemCount": 16300,
-    "requiredMaster": 90
+    "requiredMaster": 90,
+    "requiredTotalSwordLevel": 544
   },
   {
     "level": 44,
     "damage": "58790862649164",
     "costItemId": 102,
     "costItemCount": 16700,
-    "requiredMaster": 90
+    "requiredMaster": 90,
+    "requiredTotalSwordLevel": 544
   },
   {
     "level": 45,
     "damage": "70549035178996",
     "costItemId": 132,
     "costItemCount": 630,
-    "requiredMaster": 90
+    "requiredMaster": 90,
+    "requiredTotalSwordLevel": 544
   },
   {
     "level": 46,
     "damage": "84658842214795",
     "costItemId": 102,
     "costItemCount": 17100,
-    "requiredMaster": 95
+    "requiredMaster": 95,
+    "requiredTotalSwordLevel": 580
   },
   {
     "level": 47,
     "damage": "101590610657754",
     "costItemId": 102,
     "costItemCount": 17500,
-    "requiredMaster": 95
+    "requiredMaster": 95,
+    "requiredTotalSwordLevel": 580
   },
   {
     "level": 48,
     "damage": "121908732789305",
     "costItemId": 102,
     "costItemCount": 17900,
-    "requiredMaster": 95
+    "requiredMaster": 95,
+    "requiredTotalSwordLevel": 580
   },
   {
     "level": 49,
     "damage": "146290479347166",
     "costItemId": 102,
     "costItemCount": 18300,
-    "requiredMaster": 95
+    "requiredMaster": 95,
+    "requiredTotalSwordLevel": 580
   },
   {
     "level": 50,
     "damage": "175548575216599",
     "costItemId": 132,
     "costItemCount": 680,
-    "requiredMaster": 95
+    "requiredMaster": 95,
+    "requiredTotalSwordLevel": 580
   },
   {
     "level": 51,
     "damage": "1404388601732792",
     "costItemId": 102,
     "costItemCount": 18700,
-    "requiredMaster": 105
+    "requiredMaster": 105,
+    "requiredTotalSwordLevel": 652
   },
   {
     "level": 52,
     "damage": "1.68526632207935E+15",
     "costItemId": 102,
     "costItemCount": 19100,
-    "requiredMaster": 105
+    "requiredMaster": 105,
+    "requiredTotalSwordLevel": 652
   },
   {
     "level": 53,
     "damage": "2.02231958649522E+15",
     "costItemId": 102,
     "costItemCount": 19500,
-    "requiredMaster": 105
+    "requiredMaster": 105,
+    "requiredTotalSwordLevel": 652
   },
   {
     "level": 54,
     "damage": "2426783503794264",
     "costItemId": 102,
     "costItemCount": 19900,
-    "requiredMaster": 105
+    "requiredMaster": 105,
+    "requiredTotalSwordLevel": 652
   },
   {
     "level": 55,
     "damage": "2912140204553116",
     "costItemId": 132,
     "costItemCount": 730,
-    "requiredMaster": 105
+    "requiredMaster": 105,
+    "requiredTotalSwordLevel": 652
   },
   {
     "level": 56,
     "damage": "3494568245463739",
     "costItemId": 102,
     "costItemCount": 20300,
-    "requiredMaster": 110
+    "requiredMaster": 110,
+    "requiredTotalSwordLevel": 688
   },
   {
     "level": 57,
     "damage": "4193481894556486",
     "costItemId": 102,
     "costItemCount": 20700,
-    "requiredMaster": 110
+    "requiredMaster": 110,
+    "requiredTotalSwordLevel": 688
   },
   {
     "level": 58,
     "damage": "5032178273467783",
     "costItemId": 102,
     "costItemCount": 21100,
-    "requiredMaster": 110
+    "requiredMaster": 110,
+    "requiredTotalSwordLevel": 688
   },
   {
     "level": 59,
     "damage": "6038613928161339",
     "costItemId": 102,
     "costItemCount": 21500,
-    "requiredMaster": 110
+    "requiredMaster": 110,
+    "requiredTotalSwordLevel": 688
   },
   {
     "level": 60,
     "damage": "7246336713793607",
     "costItemId": 132,
     "costItemCount": 780,
-    "requiredMaster": 110
+    "requiredMaster": 110,
+    "requiredTotalSwordLevel": 688
   },
   {
     "level": 61,
     "damage": "57970693710348856",
     "costItemId": 102,
     "costItemCount": 21900,
-    "requiredMaster": 125
+    "requiredMaster": 125,
+    "requiredTotalSwordLevel": 796
   },
   {
     "level": 62,
     "damage": "69564832452418624",
     "costItemId": 102,
     "costItemCount": 22300,
-    "requiredMaster": 125
+    "requiredMaster": 125,
+    "requiredTotalSwordLevel": 796
   },
   {
     "level": 63,
     "damage": "83477798942902352",
     "costItemId": 102,
     "costItemCount": 22700,
-    "requiredMaster": 125
+    "requiredMaster": 125,
+    "requiredTotalSwordLevel": 796
   },
   {
     "level": 64,
     "damage": "1.0017335873148282E+17",
     "costItemId": 102,
     "costItemCount": 23100,
-    "requiredMaster": 125
+    "requiredMaster": 125,
+    "requiredTotalSwordLevel": 796
   },
   {
     "level": 65,
     "damage": "1.2020803047777938E+17",
     "costItemId": 132,
     "costItemCount": 820,
-    "requiredMaster": 125
+    "requiredMaster": 125,
+    "requiredTotalSwordLevel": 796
   },
   {
     "level": 66,
     "damage": "1.4424963657333523E+17",
     "costItemId": 102,
     "costItemCount": 23500,
-    "requiredMaster": 130
+    "requiredMaster": 130,
+    "requiredTotalSwordLevel": 832
   },
   {
     "level": 67,
     "damage": "1.7309956388800227E+17",
     "costItemId": 102,
     "costItemCount": 23900,
-    "requiredMaster": 130
+    "requiredMaster": 130,
+    "requiredTotalSwordLevel": 832
   },
   {
     "level": 68,
     "damage": "2.0771947666560272E+17",
     "costItemId": 102,
     "costItemCount": 24300,
-    "requiredMaster": 130
+    "requiredMaster": 130,
+    "requiredTotalSwordLevel": 832
   },
   {
     "level": 69,
     "damage": "2.4926337199872326E+17",
     "costItemId": 102,
     "costItemCount": 24700,
-    "requiredMaster": 130
+    "requiredMaster": 130,
+    "requiredTotalSwordLevel": 832
   },
   {
     "level": 70,
     "damage": "2.991160463984679E+17",
     "costItemId": 132,
     "costItemCount": 860,
-    "requiredMaster": 130
+    "requiredMaster": 130,
+    "requiredTotalSwordLevel": 832
   },
   {
     "level": 71,
     "damage": "2.3929283711877432E+18",
     "costItemId": 102,
     "costItemCount": 25100,
-    "requiredMaster": 145
+    "requiredMaster": 145,
+    "requiredTotalSwordLevel": 940
   },
   {
     "level": 72,
     "damage": "2.8715140454252918E+18",
     "costItemId": 102,
     "costItemCount": 25500,
-    "requiredMaster": 145
+    "requiredMaster": 145,
+    "requiredTotalSwordLevel": 940
   },
   {
     "level": 73,
     "damage": "3.44581685451035E+18",
     "costItemId": 102,
     "costItemCount": 25900,
-    "requiredMaster": 145
+    "requiredMaster": 145,
+    "requiredTotalSwordLevel": 940
   },
   {
     "level": 74,
     "damage": "4.1349802254124196E+18",
     "costItemId": 102,
     "costItemCount": 26300,
-    "requiredMaster": 145
+    "requiredMaster": 145,
+    "requiredTotalSwordLevel": 940
   },
   {
     "level": 75,
     "damage": "4.9619762704949033E+18",
     "costItemId": 132,
     "costItemCount": 890,
-    "requiredMaster": 145
+    "requiredMaster": 145,
+    "requiredTotalSwordLevel": 940
   },
   {
     "level": 76,
     "damage": "5.9543715245938842E+18",
     "costItemId": 102,
     "costItemCount": 26700,
-    "requiredMaster": 160
+    "requiredMaster": 160,
+    "requiredTotalSwordLevel": 1048
   },
   {
     "level": 77,
     "damage": "7.145245829512661E+18",
     "costItemId": 102,
     "costItemCount": 27100,
-    "requiredMaster": 160
+    "requiredMaster": 160,
+    "requiredTotalSwordLevel": 1048
   },
   {
     "level": 78,
     "damage": "8.5742949954151926E+18",
     "costItemId": 102,
     "costItemCount": 27500,
-    "requiredMaster": 160
+    "requiredMaster": 160,
+    "requiredTotalSwordLevel": 1048
   },
   {
     "level": 79,
     "damage": "1.028915399449823E+19",
     "costItemId": 102,
     "costItemCount": 27900,
-    "requiredMaster": 160
+    "requiredMaster": 160,
+    "requiredTotalSwordLevel": 1048
   },
   {
     "level": 80,
     "damage": "1.2346984793397877E+19",
     "costItemId": 132,
     "costItemCount": 920,
-    "requiredMaster": 160
+    "requiredMaster": 160,
+    "requiredTotalSwordLevel": 1048
   },
   {
     "level": 81,
     "damage": "9.8775878347183014E+19",
     "costItemId": 102,
     "costItemCount": 28300,
-    "requiredMaster": 165
+    "requiredMaster": 165,
+    "requiredTotalSwordLevel": 1084
   },
   {
     "level": 82,
     "damage": "1.1853105401661961E+20",
     "costItemId": 102,
     "costItemCount": 28700,
-    "requiredMaster": 165
+    "requiredMaster": 165,
+    "requiredTotalSwordLevel": 1084
   },
   {
     "level": 83,
     "damage": "1.4223726481994352E+20",
     "costItemId": 102,
     "costItemCount": 29100,
-    "requiredMaster": 165
+    "requiredMaster": 165,
+    "requiredTotalSwordLevel": 1084
   },
   {
     "level": 84,
     "damage": "1.7068471778393221E+20",
     "costItemId": 102,
     "costItemCount": 29500,
-    "requiredMaster": 165
+    "requiredMaster": 165,
+    "requiredTotalSwordLevel": 1084
   },
   {
     "level": 85,
     "damage": "2.0482166134071863E+20",
     "costItemId": 132,
     "costItemCount": 950,
-    "requiredMaster": 165
+    "requiredMaster": 165,
+    "requiredTotalSwordLevel": 1084
   },
   {
     "level": 86,
     "damage": "2.4578599360886233E+20",
     "costItemId": 102,
     "costItemCount": 29900,
-    "requiredMaster": 180
+    "requiredMaster": 180,
+    "requiredTotalSwordLevel": 1192
   },
   {
     "level": 87,
     "damage": "2.9494319233063479E+20",
     "costItemId": 102,
     "costItemCount": 30300,
-    "requiredMaster": 180
+    "requiredMaster": 180,
+    "requiredTotalSwordLevel": 1192
   },
   {
     "level": 88,
     "damage": "3.5393183079676176E+20",
     "costItemId": 102,
     "costItemCount": 30700,
-    "requiredMaster": 180
+    "requiredMaster": 180,
+    "requiredTotalSwordLevel": 1192
   },
   {
     "level": 89,
     "damage": "4.2471819695611412E+20",
     "costItemId": 102,
     "costItemCount": 31100,
-    "requiredMaster": 180
+    "requiredMaster": 180,
+    "requiredTotalSwordLevel": 1192
   },
   {
     "level": 90,
     "damage": "5.0966183634733695E+20",
     "costItemId": 132,
     "costItemCount": 980,
-    "requiredMaster": 180
+    "requiredMaster": 180,
+    "requiredTotalSwordLevel": 1192
   },
   {
     "level": 91,
     "damage": "4.0772946907786956E+21",
     "costItemId": 102,
     "costItemCount": 31500,
-    "requiredMaster": 185
+    "requiredMaster": 185,
+    "requiredTotalSwordLevel": 1228
   },
   {
     "level": 92,
     "damage": "4.8927536289344347E+21",
     "costItemId": 102,
     "costItemCount": 31900,
-    "requiredMaster": 185
+    "requiredMaster": 185,
+    "requiredTotalSwordLevel": 1228
   },
   {
     "level": 93,
     "damage": "5.8713043547213215E+21",
     "costItemId": 102,
     "costItemCount": 32300,
-    "requiredMaster": 185
+    "requiredMaster": 185,
+    "requiredTotalSwordLevel": 1228
   },
   {
     "level": 94,
     "damage": "7.0455652256655857E+21",
     "costItemId": 102,
     "costItemCount": 32700,
-    "requiredMaster": 185
+    "requiredMaster": 185,
+    "requiredTotalSwordLevel": 1228
   },
   {
     "level": 95,
     "damage": "8.4546782707987031E+21",
     "costItemId": 132,
     "costItemCount": 1000,
-    "requiredMaster": 185
+    "requiredMaster": 185,
+    "requiredTotalSwordLevel": 1228
   },
   {
     "level": 96,
     "damage": "1.0145613924958443E+22",
     "costItemId": 102,
     "costItemCount": 33100,
-    "requiredMaster": 190
+    "requiredMaster": 190,
+    "requiredTotalSwordLevel": 1264
   },
   {
     "level": 97,
     "damage": "1.2174736709950131E+22",
     "costItemId": 102,
     "costItemCount": 33500,
-    "requiredMaster": 190
+    "requiredMaster": 190,
+    "requiredTotalSwordLevel": 1264
   },
   {
     "level": 98,
     "damage": "1.4609684051940157E+22",
     "costItemId": 102,
     "costItemCount": 33900,
-    "requiredMaster": 190
+    "requiredMaster": 190,
+    "requiredTotalSwordLevel": 1264
   },
   {
     "level": 99,
     "damage": "1.7531620862328188E+22",
     "costItemId": 102,
     "costItemCount": 34300,
-    "requiredMaster": 190
+    "requiredMaster": 190,
+    "requiredTotalSwordLevel": 1264
   },
   {
     "level": 100,
     "damage": "2.1037945034793827E+22",
     "costItemId": 132,
     "costItemCount": 1020,
-    "requiredMaster": 190
+    "requiredMaster": 190,
+    "requiredTotalSwordLevel": 1264
   },
   {
     "level": 101,
     "damage": "2.3141739538273211E+22",
     "costItemId": 102,
     "costItemCount": 34700,
-    "requiredMaster": 195
+    "requiredMaster": 195,
+    "requiredTotalSwordLevel": 1300
   },
   {
     "level": 102,
     "damage": "2.5455913492100533E+22",
     "costItemId": 102,
     "costItemCount": 35100,
-    "requiredMaster": 195
+    "requiredMaster": 195,
+    "requiredTotalSwordLevel": 1300
   },
   {
     "level": 103,
     "damage": "2.8001504841310589E+22",
     "costItemId": 102,
     "costItemCount": 35500,
-    "requiredMaster": 195
+    "requiredMaster": 195,
+    "requiredTotalSwordLevel": 1300
   },
   {
     "level": 104,
     "damage": "3.0801655325441651E+22",
     "costItemId": 102,
     "costItemCount": 35900,
-    "requiredMaster": 195
+    "requiredMaster": 195,
+    "requiredTotalSwordLevel": 1300
   },
   {
     "level": 105,
     "damage": "3.3881820857985818E+22",
     "costItemId": 132,
     "costItemCount": 1050,
-    "requiredMaster": 195
+    "requiredMaster": 195,
+    "requiredTotalSwordLevel": 1300
   },
   {
     "level": 106,
     "damage": "3.7270002943784403E+22",
     "costItemId": 102,
     "costItemCount": 36300,
-    "requiredMaster": 200
+    "requiredMaster": 200,
+    "requiredTotalSwordLevel": 1336
   },
   {
     "level": 107,
     "damage": "4.0997003238162844E+22",
     "costItemId": 102,
     "costItemCount": 36700,
-    "requiredMaster": 200
+    "requiredMaster": 200,
+    "requiredTotalSwordLevel": 1336
   },
   {
     "level": 108,
     "damage": "4.5096703561979136E+22",
     "costItemId": 102,
     "costItemCount": 37100,
-    "requiredMaster": 200
+    "requiredMaster": 200,
+    "requiredTotalSwordLevel": 1336
   },
   {
     "level": 109,
     "damage": "4.960637391817705E+22",
     "costItemId": 102,
     "costItemCount": 37500,
-    "requiredMaster": 200
+    "requiredMaster": 200,
+    "requiredTotalSwordLevel": 1336
   },
   {
     "level": 110,
     "damage": "5.4567011309994763E+22",
     "costItemId": 132,
     "costItemCount": 1080,
-    "requiredMaster": 200
+    "requiredMaster": 200,
+    "requiredTotalSwordLevel": 1336
   },
   {
     "level": 111,
     "damage": "6.0023712440994247E+22",
     "costItemId": 102,
     "costItemCount": 37900,
-    "requiredMaster": 205
+    "requiredMaster": 205,
+    "requiredTotalSwordLevel": 1378
   },
   {
     "level": 112,
     "damage": "6.6026083685093677E+22",
     "costItemId": 102,
     "costItemCount": 38300,
-    "requiredMaster": 205
+    "requiredMaster": 205,
+    "requiredTotalSwordLevel": 1378
   },
   {
     "level": 113,
     "damage": "7.2628692053603048E+22",
     "costItemId": 102,
     "costItemCount": 38700,
-    "requiredMaster": 205
+    "requiredMaster": 205,
+    "requiredTotalSwordLevel": 1378
   },
   {
     "level": 114,
     "damage": "7.9891561258963352E+22",
     "costItemId": 102,
     "costItemCount": 39100,
-    "requiredMaster": 205
+    "requiredMaster": 205,
+    "requiredTotalSwordLevel": 1378
   },
   {
     "level": 115,
     "damage": "8.7880717384859687E+22",
     "costItemId": 132,
     "costItemCount": 1100,
-    "requiredMaster": 205
+    "requiredMaster": 205,
+    "requiredTotalSwordLevel": 1378
   },
   {
     "level": 116,
     "damage": "9.6668789123345661E+22",
     "costItemId": 102,
     "costItemCount": 39500,
-    "requiredMaster": 210
+    "requiredMaster": 210,
+    "requiredTotalSwordLevel": 1420
   },
   {
     "level": 117,
     "damage": "1.0633566803568024E+23",
     "costItemId": 102,
     "costItemCount": 39900,
-    "requiredMaster": 210
+    "requiredMaster": 210,
+    "requiredTotalSwordLevel": 1420
   },
   {
     "level": 118,
     "damage": "1.1696923483924828E+23",
     "costItemId": 102,
     "costItemCount": 40300,
-    "requiredMaster": 210
+    "requiredMaster": 210,
+    "requiredTotalSwordLevel": 1420
   },
   {
     "level": 119,
     "damage": "1.2866615832317313E+23",
     "costItemId": 102,
     "costItemCount": 40700,
-    "requiredMaster": 210
+    "requiredMaster": 210,
+    "requiredTotalSwordLevel": 1420
   },
   {
     "level": 120,
     "damage": "1.4153277415549045E+23",
     "costItemId": 132,
     "costItemCount": 1120,
-    "requiredMaster": 210
+    "requiredMaster": 210,
+    "requiredTotalSwordLevel": 1420
   },
   {
     "level": 121,
     "damage": "1.5568605157103952E+23",
     "costItemId": 102,
     "costItemCount": 41100,
-    "requiredMaster": 215
+    "requiredMaster": 215,
+    "requiredTotalSwordLevel": 1462
   },
   {
     "level": 122,
     "damage": "1.7125465672814348E+23",
     "costItemId": 102,
     "costItemCount": 41500,
-    "requiredMaster": 215
+    "requiredMaster": 215,
+    "requiredTotalSwordLevel": 1462
   },
   {
     "level": 123,
     "damage": "1.8838012240095784E+23",
     "costItemId": 102,
     "costItemCount": 41900,
-    "requiredMaster": 215
+    "requiredMaster": 215,
+    "requiredTotalSwordLevel": 1462
   },
   {
     "level": 124,
     "damage": "2.0721813464105362E+23",
     "costItemId": 102,
     "costItemCount": 42300,
-    "requiredMaster": 215
+    "requiredMaster": 215,
+    "requiredTotalSwordLevel": 1462
   },
   {
     "level": 125,
     "damage": "2.27939948105159E+23",
     "costItemId": 132,
     "costItemCount": 1150,
-    "requiredMaster": 215
+    "requiredMaster": 215,
+    "requiredTotalSwordLevel": 1462
   },
   {
     "level": 126,
     "damage": "2.5073394291567491E+23",
     "costItemId": 102,
     "costItemCount": 42700,
-    "requiredMaster": 220
+    "requiredMaster": 220,
+    "requiredTotalSwordLevel": 1504
   },
   {
     "level": 127,
     "damage": "2.7580733720724242E+23",
     "costItemId": 102,
     "costItemCount": 43100,
-    "requiredMaster": 220
+    "requiredMaster": 220,
+    "requiredTotalSwordLevel": 1504
   },
   {
     "level": 128,
     "damage": "3.0338807092796665E+23",
     "costItemId": 102,
     "costItemCount": 43500,
-    "requiredMaster": 220
+    "requiredMaster": 220,
+    "requiredTotalSwordLevel": 1504
   },
   {
     "level": 129,
     "damage": "3.3372687802076334E+23",
     "costItemId": 102,
     "costItemCount": 43900,
-    "requiredMaster": 220
+    "requiredMaster": 220,
+    "requiredTotalSwordLevel": 1504
   },
   {
     "level": 130,
     "damage": "3.6709956582283968E+23",
     "costItemId": 132,
     "costItemCount": 1180,
-    "requiredMaster": 220
+    "requiredMaster": 220,
+    "requiredTotalSwordLevel": 1504
   },
   {
     "level": 131,
     "damage": "1.101298697468519E+24",
     "costItemId": 102,
     "costItemCount": 44400,
-    "requiredMaster": 225
+    "requiredMaster": 225,
+    "requiredTotalSwordLevel": 1552
   },
   {
     "level": 132,
     "damage": "1.2114285672153712E+24",
     "costItemId": 102,
     "costItemCount": 44900,
-    "requiredMaster": 225
+    "requiredMaster": 225,
+    "requiredTotalSwordLevel": 1552
   },
   {
     "level": 133,
     "damage": "1.3325714239369083E+24",
     "costItemId": 102,
     "costItemCount": 45400,
-    "requiredMaster": 225
+    "requiredMaster": 225,
+    "requiredTotalSwordLevel": 1552
   },
   {
     "level": 134,
     "damage": "1.4658285663305993E+24",
     "costItemId": 102,
     "costItemCount": 45900,
-    "requiredMaster": 225
+    "requiredMaster": 225,
+    "requiredTotalSwordLevel": 1552
   },
   {
     "level": 135,
     "damage": "1.6124114229636593E+24",
     "costItemId": 132,
     "costItemCount": 1220,
-    "requiredMaster": 225
+    "requiredMaster": 225,
+    "requiredTotalSwordLevel": 1552
   },
   {
     "level": 136,
     "damage": "1.7736525652600255E+24",
     "costItemId": 102,
     "costItemCount": 46500,
-    "requiredMaster": 230
+    "requiredMaster": 230,
+    "requiredTotalSwordLevel": 1600
   },
   {
     "level": 137,
     "damage": "1.9510178217860283E+24",
     "costItemId": 102,
     "costItemCount": 47100,
-    "requiredMaster": 230
+    "requiredMaster": 230,
+    "requiredTotalSwordLevel": 1600
   },
   {
     "level": 138,
     "damage": "2.1461196039646313E+24",
     "costItemId": 102,
     "costItemCount": 47700,
-    "requiredMaster": 230
+    "requiredMaster": 230,
+    "requiredTotalSwordLevel": 1600
   },
   {
     "level": 139,
     "damage": "2.3607315643610945E+24",
     "costItemId": 102,
     "costItemCount": 48300,
-    "requiredMaster": 230
+    "requiredMaster": 230,
+    "requiredTotalSwordLevel": 1600
   },
   {
     "level": 140,
     "damage": "2.5968047207972041E+24",
     "costItemId": 132,
     "costItemCount": 1270,
-    "requiredMaster": 230
+    "requiredMaster": 230,
+    "requiredTotalSwordLevel": 1600
   },
   {
     "level": 141,
     "damage": "7.7904141623916124E+24",
     "costItemId": 102,
     "costItemCount": 48900,
-    "requiredMaster": 235
+    "requiredMaster": 235,
+    "requiredTotalSwordLevel": 1654
   },
   {
     "level": 142,
     "damage": "9.3484969948699342E+24",
     "costItemId": 102,
     "costItemCount": 49500,
-    "requiredMaster": 235
+    "requiredMaster": 235,
+    "requiredTotalSwordLevel": 1654
   },
   {
     "level": 143,
     "damage": "1.121819639384392E+25",
     "costItemId": 102,
     "costItemCount": 50100,
-    "requiredMaster": 235
+    "requiredMaster": 235,
+    "requiredTotalSwordLevel": 1654
   },
   {
     "level": 144,
     "damage": "1.3461835672612702E+25",
     "costItemId": 102,
     "costItemCount": 50700,
-    "requiredMaster": 235
+    "requiredMaster": 235,
+    "requiredTotalSwordLevel": 1654
   },
   {
     "level": 145,
     "damage": "1.6154202807135242E+25",
     "costItemId": 132,
     "costItemCount": 1330,
-    "requiredMaster": 235
+    "requiredMaster": 235,
+    "requiredTotalSwordLevel": 1654
   },
   {
     "level": 146,
     "damage": "4.8462608421405726E+25",
     "costItemId": 102,
     "costItemCount": 51300,
-    "requiredMaster": 240
+    "requiredMaster": 240,
+    "requiredTotalSwordLevel": 1708
   },
   {
     "level": 147,
     "damage": "5.8155130105686873E+25",
     "costItemId": 102,
     "costItemCount": 51900,
-    "requiredMaster": 240
+    "requiredMaster": 240,
+    "requiredTotalSwordLevel": 1708
   },
   {
     "level": 148,
     "damage": "6.9786156126824243E+25",
     "costItemId": 102,
     "costItemCount": 52500,
-    "requiredMaster": 240
+    "requiredMaster": 240,
+    "requiredTotalSwordLevel": 1708
   },
   {
     "level": 149,
     "damage": "8.37433873521891E+25",
     "costItemId": 102,
     "costItemCount": 53100,
-    "requiredMaster": 240
+    "requiredMaster": 240,
+    "requiredTotalSwordLevel": 1708
   },
   {
     "level": 150,
     "damage": "1.004920648226269E+26",
     "costItemId": 132,
     "costItemCount": 1400,
-    "requiredMaster": 240
+    "requiredMaster": 240,
+    "requiredTotalSwordLevel": 1708
   },
   {
     "level": 151,
     "damage": "3.0147619446788073E+26",
     "costItemId": 102,
     "costItemCount": 53700,
-    "requiredMaster": 245
+    "requiredMaster": 245,
+    "requiredTotalSwordLevel": 1768
   },
   {
     "level": 152,
     "damage": "3.6177143336145687E+26",
     "costItemId": 102,
     "costItemCount": 54300,
-    "requiredMaster": 245
+    "requiredMaster": 245,
+    "requiredTotalSwordLevel": 1768
   },
   {
     "level": 153,
     "damage": "4.3412572003374821E+26",
     "costItemId": 102,
     "costItemCount": 54900,
-    "requiredMaster": 245
+    "requiredMaster": 245,
+    "requiredTotalSwordLevel": 1768
   },
   {
     "level": 154,
     "damage": "5.2095086404049785E+26",
     "costItemId": 102,
     "costItemCount": 55500,
-    "requiredMaster": 245
+    "requiredMaster": 245,
+    "requiredTotalSwordLevel": 1768
   },
   {
     "level": 155,
     "damage": "6.2514103684859742E+26",
     "costItemId": 132,
     "costItemCount": 1480,
-    "requiredMaster": 245
+    "requiredMaster": 245,
+    "requiredTotalSwordLevel": 1768
   },
   {
     "level": 156,
     "damage": "1.8754231105457923E+27",
     "costItemId": 102,
     "costItemCount": 56300,
-    "requiredMaster": 250
+    "requiredMaster": 250,
+    "requiredTotalSwordLevel": 1828
   },
   {
     "level": 157,
     "damage": "2.2505077326549506E+27",
     "costItemId": 102,
     "costItemCount": 57100,
-    "requiredMaster": 250
+    "requiredMaster": 250,
+    "requiredTotalSwordLevel": 1828
   },
   {
     "level": 158,
     "damage": "2.7006092791859409E+27",
     "costItemId": 102,
     "costItemCount": 57900,
-    "requiredMaster": 250
+    "requiredMaster": 250,
+    "requiredTotalSwordLevel": 1828
   },
   {
     "level": 159,
     "damage": "3.2407311350231291E+27",
     "costItemId": 102,
     "costItemCount": 58700,
-    "requiredMaster": 250
+    "requiredMaster": 250,
+    "requiredTotalSwordLevel": 1828
   },
   {
     "level": 160,
     "damage": "3.8888773620277545E+27",
     "costItemId": 132,
     "costItemCount": 1570,
-    "requiredMaster": 250
+    "requiredMaster": 250,
+    "requiredTotalSwordLevel": 1828
   },
   {
     "level": 161,
     "damage": "1.1666632086083264E+28",
     "costItemId": 102,
     "costItemCount": 59700,
-    "requiredMaster": 255
+    "requiredMaster": 255,
+    "requiredTotalSwordLevel": 1888
   }
 ]
