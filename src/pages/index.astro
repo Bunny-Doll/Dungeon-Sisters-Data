@@ -1,16 +1,126 @@
 ---
+import Layout from "../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const tools = [
+    {
+        name: "Gear Rarity",
+        icon: "🎲",
+        description: "Explore equipment drop rates across all 100 card levels.",
+        href: "/calculators/gear-rates",
+        enabled: true,
+    },
+    {
+        name: "Experience",
+        icon: "📈",
+        description: "Calculate experience requirements and character progression.",
+        href: "/calculators/experience",
+        enabled: false,
+    },
+    {
+        name: "Upgrade Costs",
+        icon: "💎",
+        description: "Calculate the resources required for your next upgrades.",
+        href: "/calculators/upgrade-costs",
+        enabled: false,
+    },
+    {
+        name: "Equipment",
+        icon: "⚔️",
+        description: "Browse equipment rarities, attributes and statistics.",
+        href: "/database/equipment",
+        enabled: false,
+    },
+    {
+        name: "Skills",
+        icon: "✨",
+        description: "Explore available skills and their effects.",
+        href: "/database/skills",
+        enabled: false,
+    },
+    {
+        name: "Pets",
+        icon: "🐾",
+        description: "Discover pets and their bonuses.",
+        href: "/database/pets",
+        enabled: false,
+    },
+    {
+        name: "Stages",
+        icon: "🗺️",
+        description: "Browse stages, monsters and boss statistics.",
+        href: "/database/stages",
+        enabled: false,
+    },
+    {
+        name: "Rewards",
+        icon: "🎁",
+        description: "Explore available rewards and gameplay resources.",
+        href: "/database/rewards",
+        enabled: false,
+    },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Home">
+
+    <header class="mb-10">
+        <p class="text-accent text-sm font-semibold uppercase tracking-widest mb-3">
+            Unofficial Companion
+        </p>
+
+        <h1 class="text-3xl md:text-5xl font-bold mb-4">
+            Dungeon Sisters Data
+        </h1>
+
+        <p class="text-muted max-w-2xl leading-relaxed">
+            Current Datamine as of Dec 10th 2026. (WiP)
+        </p>
+    </header>
+
+    <section>
+        <h2 class="text-xl font-semibold mb-5">
+            Tools & Database
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+            {tools.map((tool) => (
+                <article class:list={[
+                    "bg-surface border border-border rounded-xl p-6 transition-colors flex flex-col",
+                    tool.enabled ? "hover:border-accent/50" : "opacity-60"
+                ]}>
+
+                    <div class="text-3xl mb-4">
+                        {tool.icon}
+                    </div>
+
+                    <h3 class="text-lg font-semibold mb-2">
+                        {tool.name}
+                    </h3>
+
+                    <p class="text-sm text-muted leading-relaxed mb-5 flex-1">
+                        {tool.description}
+                    </p>
+
+                    {tool.enabled ? (
+                        <a
+                            href={`${base}${tool.href}/`}
+                            class="text-sm font-semibold text-accent hover:underline"
+                        >
+                            Open calculator →
+                        </a>
+                    ) : (
+                        <span class="text-xs text-muted">
+                            Coming soon
+                        </span>
+                    )}
+
+                </article>
+            ))}
+
+        </div>
+    </section>
+
+</Layout>

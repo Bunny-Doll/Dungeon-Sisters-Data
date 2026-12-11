@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+import Sidebar from "../components/Sidebar.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = "Home",
+    description = "Unofficial Dungeon Sisters database and calculators."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={description} />
+
+        <title>{title} | Dungeon Sisters Data</title>
+    </head>
+
+    <body>
+        <div class="min-h-screen flex flex-col md:flex-row">
+
+            <Sidebar />
+
+            <div class="flex flex-col flex-1 min-w-0">
+
+                <main class="flex-1 w-full max-w-7xl mx-auto p-5 md:p-10">
+                    <slot />
+                </main>
+
+                <Footer />
+
+            </div>
+
+        </div>
+    </body>
+</html>

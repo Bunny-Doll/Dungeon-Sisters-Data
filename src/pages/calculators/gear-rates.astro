@@ -1,0 +1,433 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import gearRates from "../../data/gear-rates.json";
+
+const rarityColors = [
+    "#9ca3af",
+    "#65a30d",
+    "#3b82f6",
+    "#a855f7",
+    "#eab308",
+    "#f97316",
+    "#ef4444",
+    "#ec4899",
+    "#8b5cf6",
+    "#06b6d4",
+    "#d4af37",
+    "#64748b"
+];
+---
+
+<Layout
+    title="Gear Rarity Calculator"
+    description="Calculate equipment drop rates for all 100 card levels."
+>
+
+    <header class="mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-3">
+            Gear Rarity Calculator
+        </h1>
+
+        <p class="text-muted">
+            Explore equipment summon probabilities by card level.
+        </p>
+    </header>
+
+    <!-- Card level selection and drop rates -->
+
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6 mb-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+
+            <label for="card-level" class="font-semibold">
+                Card Level
+            </label>
+
+            <div class="flex items-center gap-2">
+
+                <button
+                    id="previous-level"
+                    aria-label="Previous level"
+                    class="border border-border rounded-lg px-4 py-2 hover:bg-background cursor-pointer disabled:opacity-30"
+                >
+                    ‹
+                </button>
+
+                <select
+                    id="card-level"
+                    class="bg-background border border-border rounded-lg px-4 py-2 cursor-pointer"
+                >
+                    {gearRates.map((row) => (
+                        <option value={row.level} selected={row.level === 100}>
+                            Level {row.level}
+                        </option>
+                    ))}
+                </select>
+
+                <button
+                    id="next-level"
+                    aria-label="Next level"
+                    class="border border-border rounded-lg px-4 py-2 hover:bg-background cursor-pointer disabled:opacity-30"
+                >
+                    ›
+                </button>
+
+            </div>
+
+        </div>
+
+        <input
+            id="level-slider"
+            type="range"
+            min="1"
+            max="100"
+            value="100"
+            aria-label="Card level"
+            class="w-full accent-accent cursor-pointer"
+        />
+
+        <div class="flex justify-between text-xs text-muted mt-2 mb-6">
+            <span>1</span>
+            <span>25</span>
+            <span>50</span>
+            <span>75</span>
+            <span>100</span>
+        </div>
+
+        <div class="border-t border-border pt-6 space-y-4">
+
+            {rarityColors.map((color, index) => (
+                <div
+                    class="rarity-row flex items-center gap-3"
+                    data-rarity={index}
+                >
+
+                    <div
+                        class="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={`background-color: ${color}`}
+                    ></div>
+
+                    <span class="w-20 text-sm shrink-0">
+                        Rarity {index + 1}
+                    </span>
+
+                    <div class="flex-1 h-3 bg-background rounded-full overflow-hidden">
+                        <div
+                            class="rate-bar h-full rounded-full transition-all duration-200"
+                            style={`background-color: ${color}; width: 0%`}
+                        ></div>
+                    </div>
+
+                    <span class="rate-value w-20 text-right text-sm tabular-nums">
+                        0%
+                    </span>
+
+                </div>
+            ))}
+
+        </div>
+
+    </section>
+
+    <!-- Summary statistics -->
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+
+        <div class="bg-surface border border-border rounded-xl p-5">
+
+            <p class="text-sm text-muted mb-2">
+                Highest Obtainable Rarity
+            </p>
+
+            <p id="highest-rarity" class="text-3xl font-bold">
+                —
+            </p>
+
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-5">
+
+            <p class="text-sm text-muted mb-2">
+                Average Rolls per Rarest Drop
+            </p>
+
+            <p id="average-rolls" class="text-3xl font-bold tabular-nums">
+                —
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Summon calculator -->
+
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6">
+
+        <h2 class="text-xl font-semibold mb-2">
+            Summon Calculator
+        </h2>
+
+        <p class="text-sm text-muted mb-6">
+            Calculate expected equipment drops and the probability
+            of obtaining at least one item of each rarity.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+
+            <label for="summon-count" class="text-sm">
+                Number of Cards Opened
+            </label>
+
+            <input
+                id="summon-count"
+                type="number"
+                min="0"
+                step="1"
+                value="1000"
+                class="w-36 bg-background border border-border rounded-lg px-3 py-2"
+            />
+
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+
+            {[100, 1000, 10000, 100000, 1000000].map((amount) => (
+                <button
+                    data-summons={amount}
+                    class="summon-preset text-xs border border-border rounded-lg px-3 py-2 hover:border-accent hover:text-accent cursor-pointer"
+                >
+                    {amount.toLocaleString("en-US")}
+                </button>
+            ))}
+
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm">
+
+                <thead class="text-muted border-b border-border">
+                    <tr>
+                        <th class="text-left font-medium py-3">
+                            Rarity
+                        </th>
+
+                        <th class="text-right font-medium py-3">
+                            Expected Drops
+                        </th>
+
+                        <th class="text-right font-medium py-3">
+                            Chance of 1+
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody id="summon-results"></tbody>
+
+            </table>
+
+        </div>
+
+        <p class="text-xs text-muted mt-5 leading-relaxed">
+            Calculations assume independent summons without guaranteed
+            rewards or pity mechanics. Expected drops are statistical
+            averages, not guaranteed results.
+        </p>
+
+    </section>
+
+    <p class="text-xs text-muted mt-6">
+        Data source: TB_EquipLotRate · Game version 1.7.3
+    </p>
+
+</Layout>
+
+<script>
+
+    import gearRates from "../../data/gear-rates.json";
+
+    const colors = [
+        "#9ca3af",
+        "#65a30d",
+        "#3b82f6",
+        "#a855f7",
+        "#eab308",
+        "#f97316",
+        "#ef4444",
+        "#ec4899",
+        "#8b5cf6",
+        "#06b6d4",
+        "#d4af37",
+        "#64748b"
+    ];
+
+    const levelSelect = document.querySelector<HTMLSelectElement>("#card-level")!;
+    const levelSlider = document.querySelector<HTMLInputElement>("#level-slider")!;
+    const previousButton = document.querySelector<HTMLButtonElement>("#previous-level")!;
+    const nextButton = document.querySelector<HTMLButtonElement>("#next-level")!;
+    const summonInput = document.querySelector<HTMLInputElement>("#summon-count")!;
+    const highestRarity = document.querySelector<HTMLElement>("#highest-rarity")!;
+    const averageRolls = document.querySelector<HTMLElement>("#average-rolls")!;
+    const summonResults = document.querySelector<HTMLElement>("#summon-results")!;
+
+    let currentLevel = 100;
+
+    function formatNumber(value: number, decimals = 3) {
+        return value.toLocaleString("en-US", {
+            maximumFractionDigits: decimals
+        });
+    }
+
+    function updateCalculator() {
+
+        const data = gearRates.find(
+            row => row.level === currentLevel
+        );
+
+        if (!data) return;
+
+        const rates = data.rates;
+
+        levelSelect.value = String(currentLevel);
+        levelSlider.value = String(currentLevel);
+
+        previousButton.disabled = currentLevel <= 1;
+        nextButton.disabled = currentLevel >= 100;
+
+        let highestIndex = -1;
+
+        document.querySelectorAll<HTMLElement>(".rarity-row")
+            .forEach((row, index) => {
+
+                const rate = rates[index] ?? 0;
+
+                const bar = row.querySelector<HTMLElement>(".rate-bar")!;
+                const value = row.querySelector<HTMLElement>(".rate-value")!;
+
+                bar.style.width = `${rate}%`;
+                value.textContent = `${formatNumber(rate)}%`;
+
+                row.style.opacity = rate === 0 ? "0.35" : "1";
+
+                if (rate > 0) {
+                    highestIndex = index;
+                }
+
+            });
+
+        if (highestIndex >= 0) {
+
+            highestRarity.textContent = `Tier ${highestIndex + 1}`;
+            highestRarity.style.color = colors[highestIndex];
+
+            averageRolls.textContent = formatNumber(
+                Math.round(100 / rates[highestIndex]),
+                0
+            );
+
+        }
+
+        updateSummonResults();
+
+    }
+
+    function updateSummonResults() {
+
+        const data = gearRates.find(
+            row => row.level === currentLevel
+        );
+
+        if (!data) return;
+
+        const summons = Math.max(
+            0,
+            Math.floor(Number(summonInput.value) || 0)
+        );
+
+        summonResults.innerHTML = "";
+
+        data.rates.forEach((rate, index) => {
+
+            if (rate <= 0) return;
+
+            const probability = rate / 100;
+            const expected = summons * probability;
+
+            const chance = summons === 0
+                ? 0
+                : -Math.expm1(
+                    summons * Math.log1p(-probability)
+                ) * 100;
+
+            const row = document.createElement("tr");
+
+            row.className = "border-b border-border last:border-b-0";
+
+            row.innerHTML = `
+                <td class="py-4">
+                    <span class="inline-flex items-center gap-2">
+                        <span
+                            class="w-2.5 h-2.5 rounded-full"
+                            style="background-color: ${colors[index]}"
+                        ></span>
+                        Tier ${index + 1}
+                    </span>
+                </td>
+
+                <td class="py-4 text-right tabular-nums">
+                    ${formatNumber(expected, 4)}
+                </td>
+
+                <td class="py-4 text-right tabular-nums">
+                    ${chance.toFixed(2)}%
+                </td>
+            `;
+
+            summonResults.appendChild(row);
+
+        });
+
+    }
+
+    function setLevel(level: number) {
+
+        currentLevel = Math.min(100, Math.max(1, level));
+
+        updateCalculator();
+
+    }
+
+    levelSelect.addEventListener("change", () => {
+        setLevel(Number(levelSelect.value));
+    });
+
+    levelSlider.addEventListener("input", () => {
+        setLevel(Number(levelSlider.value));
+    });
+
+    previousButton.addEventListener("click", () => {
+        setLevel(currentLevel - 1);
+    });
+
+    nextButton.addEventListener("click", () => {
+        setLevel(currentLevel + 1);
+    });
+
+    summonInput.addEventListener("input", updateSummonResults);
+
+    document.querySelectorAll<HTMLButtonElement>(".summon-preset")
+        .forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                summonInput.value = button.dataset.summons ?? "1000";
+
+                updateSummonResults();
+
+            });
+
+        });
+
+    updateCalculator();
+
+</script>
