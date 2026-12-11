@@ -1,15 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import progression from '../../data/master-levels.json';
 import data from '../../data/sword-mastery.json';
+import { formatNumber } from '../../utils/formatNumber';
 const max = data.length;
 const fmt = (n: number) => n.toLocaleString('en-US');
-const damage = (v: string) => {
-    const n = Number(v);
-    const units = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as const;
-    if (n >= 1e15) return n.toExponential(2) + '%';
-    for (const [scale, suffix] of units) if (n >= scale) return (n / scale).toFixed(1) + suffix + '%';
-    return fmt(n) + '%';
-};
+const damage = (v: string) => formatNumber(v) + '%';
 const milestones = data.filter((r,i) => i > 0 && Number(r.damage) / Number(data[i-1].damage) >= 1.9);
 const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
 ---
@@ -44,7 +40,7 @@ const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
                 ['Next major damage milestone','next-milestone','']
             ].map(([label,id,color]) => <div class="bg-background border border-border rounded-lg p-4 min-w-0"><p class="text-sm text-muted mb-2">{label}</p><p id={id} class={`text-xl font-bold break-words tabular-nums ${color}`}>—</p></div>)}
         </div>
-        <p class="text-xs text-muted mt-5">Costs use the current skill level's row; Master requirements use the destination level. Initial skill unlock is not included. Cost-row interpretation is pending final in-game verification.</p>
+        <p class="text-xs text-muted mt-5">Costs and Master requirements use the destination skill level. Initial skill unlock is not included.</p>
     </section>
     <section class="bg-surface border border-border rounded-xl p-5 md:p-6 mb-6">
         <h2 class="text-xl font-semibold mb-2">Major Damage Milestones</h2>
@@ -55,27 +51,37 @@ const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
     </section>
     <section class="bg-surface border border-border rounded-xl p-5 md:p-6">
         <h2 class="text-xl font-semibold mb-2">Full Upgrade Progression</h2>
-        <p class="text-sm text-muted mb-4">Costs and requirements to reach each destination level. Total Sword Lv. Required is the highest combined Spirit Sword level mission needed before reaching the required Master Level. Other Master missions still apply.</p>
-        <div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Upgrade</th><th class="text-right px-3">Master</th><th class="text-right px-3">Total Sword Lv. Required</th><th class="text-right px-3">Diamonds</th><th class="text-right px-3">Jewels</th><th class="text-right px-3">Damage</th><th class="text-right">Increase</th></tr></thead><tbody>
-            {data.slice(1).map((r,i) => {const prev=data[i]; return <tr class="border-b border-border last:border-0"><td class="py-3 pr-4">{prev.level} → {r.level}</td><td class="text-right px-3">{r.requiredMaster}</td><td class="text-right px-3">{fmt(r.requiredTotalSwordLevel)}</td><td class="text-right px-3 text-purple-400">{prev.costItemId===102?fmt(prev.costItemCount):'—'}</td><td class="text-right px-3 text-yellow-400">{prev.costItemId===132?fmt(prev.costItemCount):'—'}</td><td class="text-right px-3" title={`${r.damage}%`}>{damage(r.damage)}</td><td class="text-right text-green-400">+{((Number(r.damage)/Number(prev.damage)-1)*100).toFixed(1)}%</td></tr>;})}
+        <p class="text-sm text-muted mb-4">One row per planned Master Level. TBA upgrades are distributed across Master Levels for planning; the Minimum Master column shows the actual unlock requirement. Total Sword Lv. Required is the highest combined Spirit Sword level mission completed before reaching the planned Master Level. Other Master missions still apply. Blank upgrade rows represent Master progression only.</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Upgrade</th><th class="text-right px-3">Planned Master</th><th class="text-right px-3">Total Sword Lv. Required</th><th class="text-right px-3">Minimum Master</th><th class="text-right px-3">Diamonds</th><th class="text-right px-3">Jewels</th><th class="text-right px-3">Damage</th><th class="text-right">Increase</th></tr></thead><tbody>
+            {progression.map(p => {
+                const r = p.skillLevel === null ? undefined : data[p.skillLevel - 1];
+                const prev = r && r.level > 1 ? data[r.level - 2] : undefined;
+                const major = r && prev && Number(r.damage) / Number(prev.damage) >= 1.9;
+                return <tr class={`border-b border-border last:border-0 ${major ? 'bg-green-400/5' : !r ? 'text-muted' : ''}`}>
+                    <td class="py-3 pr-4">{r ? prev ? `${prev.level} → ${r.level}` : 'Level 1 (base)' : '—'}</td>
+                    <td class="text-right px-3">{p.master}</td>
+                    <td class="text-right px-3">{fmt(p.totalSwordLevel)}</td>
+                    <td class="text-right px-3">{r?.requiredMaster ?? '—'}</td>
+                    <td class="text-right px-3 text-purple-400">{prev && r?.costItemId === 102 ? fmt(r.costItemCount) : '—'}</td>
+                    <td class="text-right px-3 text-yellow-400">{prev && r?.costItemId === 132 ? fmt(r.costItemCount) : '—'}</td>
+                    <td class="text-right px-3" title={r ? `${r.damage}%` : undefined}>{r ? damage(r.damage) : '—'}</td>
+                    <td class="text-right text-green-400">{r && prev ? `+${((Number(r.damage)/Number(prev.damage)-1)*100).toFixed(1)}%` : '—'}</td>
+                </tr>;
+            })}
         </tbody></table></div>
     </section>
-    <p class="text-xs text-muted mt-6">Data sources: TB_SwordMasterSkillLevel · TB_OpenCondition · TB_SwordMaster · TB_Item · Game version 1.7.3. Damage above 1 quadrillion is displayed in scientific notation.</p>
+    <p class="text-xs text-muted mt-6">Data sources: TB_SwordMasterSkillLevel · TB_OpenCondition · TB_SwordMaster · TB_Item · Game version 1.7.3. Damage uses in-game compact notation; suffix multipliers from Y onwards are inferred.</p>
 </Layout>
 <script>
     import data from '../../data/sword-mastery.json';
+    import { formatNumber } from '../../utils/formatNumber';
     const current = document.querySelector<HTMLSelectElement>('#current')!;
     const target = document.querySelector<HTMLSelectElement>('#target')!;
     const master = document.querySelector<HTMLInputElement>('#master')!;
     const next = document.querySelector<HTMLButtonElement>('#next')!;
     const milestone = document.querySelector<HTMLButtonElement>('#milestone')!;
     const fmt = (n:number) => n.toLocaleString('en-US',{maximumFractionDigits:2});
-    function damage(v:string) {
-        const n=Number(v);
-        if(n>=1e15) return n.toExponential(2)+'%';
-        for(const [scale,suffix] of [[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']] as const) if(n>=scale) return (n/scale).toFixed(1)+suffix+'%';
-        return fmt(n)+'%';
-    }
+    const damage = (v: string) => formatNumber(v) + '%';
     function show(id:string,value:string){document.getElementById(id)!.textContent=value;}
     function nextMilestone(c:number){return data.find((r,i)=>r.level>c && i>0 && Number(r.damage)/Number(data[i-1].damage)>=1.9);}
     function update(){
@@ -83,7 +89,7 @@ const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
         for(const option of target.options) option.disabled=Number(option.value)<c;
         if(Number(target.value)<c) target.value=String(c);
         const t=Number(target.value);
-        const costs=data.slice(c-1,t-1);
+        const costs=data.slice(c,t);
         const a=data[c-1], b=data[t-1];
         const ratio=Number(b.damage)/Number(a.damage);
         const m=nextMilestone(c);
@@ -94,7 +100,7 @@ const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
         show('remaining',master.value===''?'—':fmt(Math.max(0,b.requiredMaster-Math.max(0,Math.floor(Number(master.value))))));
         show('current-damage',damage(a.damage)); show('target-damage',damage(b.damage));
         show('increase','+'+fmt((ratio-1)*100)+'%'); show('multiplier','×'+fmt(ratio));
-        show('next-cost',c===data.length?'Max level':fmt(a.costItemCount)+(a.costItemId===102?' Diamonds':' Jewels'));
+        show('next-cost',c===data.length?'Max level':fmt(data[c].costItemCount)+(data[c].costItemId===102?' Diamonds':' Jewels'));
         show('next-milestone',m?`Lv. ${m.level} · Master ${m.requiredMaster}`:'None');
         next.disabled=c===data.length; milestone.disabled=!m;
     }
