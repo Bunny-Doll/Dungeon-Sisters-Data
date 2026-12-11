@@ -1,48 +1,27 @@
-# Dungeon Sisters Data
+# Dungeon Sisters – Tools & Database
 
-An unofficial companion website for **Dungeon Sisters: IDLE RPG**, providing gameplay data, interactive calculators, and useful resources to help players plan their progression.
+An unofficial website for Dungeon Sisters: IDLE RPG, containing datamined game data and calculators.
 
-## 🌐 Live Website
+Website: https://bunny-doll.github.io/Dungeon-Sisters-Data/
 
-[Visit Dungeon Sisters Data](https://bunny-doll.github.io/Dungeon-Sisters-Data/)
+## Available tools
 
-## ✨ Features
+- **Gear Rarity** – Equipment drop rates, rarity unlocks and summon probabilities for card levels 1–100.
+- **Experience** – Profile XP requirements, equipment sell values and estimated cards needed per level.
+- **Twin Blade Assault** – Upgrade costs, required Master Levels and skill damage progression.
 
-- Equipment rarity and drop rate calculator
-- Card level probability tables (levels 1–100)
-- Summon probability calculator
-- Expected equipment drop calculations
-- Responsive, dark-themed interface
+## Game data
 
-## 🚧 Planned Features
+Game version: 1.7.3  
+Datamined: December 10, 2026
 
-- [ ] Character experience calculator
-- [ ] Upgrade cost calculator
-- [ ] Equipment database
-- [ ] Skill database
-- [ ] Pet database
-- [ ] Stage and monster database
-- [ ] Rewards database
+Calculations are based on extracted game data. Some results are estimates, and data may change with future game updates.
 
-## 📊 Game Data
+The website is a work in progress.
 
-The calculations are based on extracted game data rather than community estimates.
+## Local development
 
-Current data version: **1.7.3**
-
-Data may change with future game updates.
-
-## 🛠️ Built With
-
-- Astro
-- Tailwind CSS
-- TypeScript
-- JSON
-- GitHub Pages
-
-## 💻 Local Development
-
-Clone the repository and install the dependencies:
+Built with Astro, Tailwind CSS and TypeScript. Hosted on GitHub Pages.
 
 ```bash
 git clone https://github.com/Bunny-Doll/Dungeon-Sisters-Data.git
@@ -51,14 +30,10 @@ npm install
 npm run dev
 ```
 
-## 💬 Feedback
+## Feedback
 
-Found incorrect data, encountered a bug, or have a feature suggestion? Feel free to open an issue on this repository.
+If you find incorrect data or a bug, feel free to open an issue.
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-This is a free, unofficial, community-driven fan project.
-
-It is not affiliated with, endorsed by, or sponsored by the developers or publishers of Dungeon Sisters: IDLE RPG.
-
-All game-related intellectual property belongs to its respective owners.
+This is an unofficial fan project and is not affiliated with the game's developers or publishers. All game-related intellectual property belongs to its respective owners.
