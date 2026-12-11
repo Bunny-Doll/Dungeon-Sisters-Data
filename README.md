@@ -19,16 +19,6 @@ Calculations are based on extracted game data. Some results are estimates, and d
 
 The website is a work in progress.
 
-## Local development
-
-Built with Astro, Tailwind CSS and TypeScript. Hosted on GitHub Pages.
-
-```bash
-git clone https://github.com/Bunny-Doll/Dungeon-Sisters-Data.git
-cd Dungeon-Sisters-Data
-npm install
-npm run dev
-```
 
 ## Feedback
 
