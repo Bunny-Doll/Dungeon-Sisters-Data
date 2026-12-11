@@ -6,14 +6,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const tools = [
     {
         name: "Gear Rarity",
-        icon: "🎲",
         description: "Explore equipment drop rates across all 100 card levels.",
         href: "/calculators/gear-rates",
         enabled: true,
     },
     {
         name: "Experience",
-        icon: "📈",
         description: "Calculate the experience and estimated number of equipment cards needed to reach your target profile level.",
         href: "/calculators/experience",
         enabled: true,
@@ -22,12 +20,10 @@ const tools = [
         name: "Twin Blade Assault",
         description: "Calculate sword mastery upgrade costs, required Master Levels and skill damage progression.",
         href: "/calculators/sword-mastery",
-        icon: "⚔️",
         enabled: true
     },
     {
         name: "Rewards",
-        icon: "🎁",
         description: "Explore available rewards and gameplay resources.",
         href: "/database/rewards",
         enabled: false,
@@ -65,9 +61,9 @@ const tools = [
                     tool.enabled ? "hover:border-accent/50" : "opacity-60"
                 ]}>
 
-                    <div class="text-3xl mb-4">
+                    {/* <div class="text-3xl mb-4">
                         {tool.icon}
-                    </div>
+                    </div> */}
 
                     <h3 class="text-lg font-semibold mb-2">
                         {tool.name}
@@ -94,7 +90,7 @@ const tools = [
             ))}
 
             <div class="bg-surface border border-dashed border-border rounded-xl p-6 opacity-60">
-                <div class="text-3xl mb-4">🚧</div>
+                <div class="text-3xl mb-4"></div>
 
                 <h2 class="text-xl font-semibold mb-2">
                     Coming Soon
