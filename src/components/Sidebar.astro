@@ -19,6 +19,7 @@ const sections = [
             { name: "Pets", href: "/database/pets", enabled: false },
             { name: "Stages", href: "/database/stages", enabled: false },
             { name: "Rewards", href: "/database/rewards", enabled: false },
+            { name: "Twin Blade Assault", href: "/calculators/sword-mastery", enabled: true },
         ],
     },
 ];
@@ -49,14 +50,14 @@ const sections = [
             Home
         </a>
 
-        {sections.map((section) => (
+        {sections.filter(section => section.links.some(link => link.enabled)).map((section) => (
             <div>
                 <h2 class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
                     {section.title}
                 </h2>
 
                 <div class="space-y-1">
-                    {section.links.map((link) => (
+                    {section.links.filter(link => link.enabled).map((link) => (
                         link.enabled ? (
                             <a
                                 href={`${base}${link.href}/`}

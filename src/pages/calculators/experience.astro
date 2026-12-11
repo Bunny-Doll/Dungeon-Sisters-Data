@@ -61,12 +61,12 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
                 </select>
             </label>
 
-            <label>
+            <!-- <label>
                 Bonus XP (%)
                 <input id="bonus-xp" type="number"
                     min="0" value="0" step="0.1"
                     class={inputClass} />
-            </label>
+            </label> -->
 
             <div class="flex items-end">
                 <button id="next-level"
@@ -127,7 +127,7 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
             Card estimates are based on equipment rarity probabilities
             and datamined sell XP values. Actual results may vary.
             Assumes all obtained equipment is sold and card level remains
-            unchanged. Bonus XP is an optional estimated multiplier.
+            unchanged. <!-- Bonus XP is an optional estimated multiplier. -->
         </p>
 
     </section>
@@ -225,7 +225,16 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
                     {equipmentSell.map(row => (
                         <tr class="border-b border-border last:border-b-0">
                             <td class="py-3">{row.grade}</td>
-                            <td class="py-3 font-medium">{row.rarity}</td>
+                            <td class="py-3 font-bold">
+                                <span style={{
+                                    background: row.gradient ?? row.color,
+                                    backgroundClip: "text",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent"
+                                }}>
+                                    {row.rarity}
+                                </span>
+                            </td>
                             <td class="py-3 text-right">{row.coin}</td>
                             <td class="py-3 text-right text-accent">{row.exp}</td>
                             <td class="py-3 text-right"
@@ -336,7 +345,7 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
     const targetLevel = getInput("target-level");
     const currentXp = getInput("current-xp");
     const cardLevel = getSelect("card-level");
-    const bonusXp = getInput("bonus-xp");
+    // const bonusXp = getInput("bonus-xp");
 
     const chartMode = getSelect("chart-mode");
     const chartScale = getSelect("chart-scale");
@@ -396,10 +405,14 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
 
         });
 
-        const bonus = Math.max(0, Number(bonusXp.value) || 0);
+        // const bonus = Math.max(0, Number(bonusXp.value) || 0);
+
+       /*  averageXp = totalRate > 0
+            ? weightedXp / (totalRate / 100) * (1 + bonus / 100)
+            : 0; */
 
         averageXp = totalRate > 0
-            ? weightedXp / (totalRate / 100) * (1 + bonus / 100)
+            ? weightedXp / (totalRate / 100)
             : 0;
 
         display("total-rate", `${format(totalRate, 3)}%`);
@@ -610,7 +623,7 @@ const inputClass = "w-full bg-background border border-border rounded-lg px-4 py
 
     // Event listeners
 
-    [currentLevel, targetLevel, currentXp, bonusXp].forEach(input => {
+    [currentLevel, targetLevel, currentXp, /* bonusXp */].forEach(input => {
         input.addEventListener("input", updateCalculator);
     });
 

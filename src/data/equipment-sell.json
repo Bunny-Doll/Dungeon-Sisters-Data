@@ -3,72 +3,87 @@
         "grade": 1,
         "rarity": "Common",
         "coin": 50,
-        "exp": 8
+        "exp": 8,
+        "color": "#AF8F65"
     },
     {
         "grade": 2,
         "rarity": "Magic",
         "coin": 60,
-        "exp": 9
+        "exp": 9,
+        "color": "#47AC6F"
     },
     {
         "grade": 3,
         "rarity": "Superior",
         "coin": 80,
-        "exp": 11
+        "exp": 11,
+        "color": "#688AC2"
     },
     {
         "grade": 4,
         "rarity": "Rare",
         "coin": 100,
-        "exp": 13
+        "exp": 13,
+        "color": "#9954C4"
     },
     {
         "grade": 5,
         "rarity": "Elite",
         "coin": 120,
-        "exp": 15
+        "exp": 15,
+        "color": "#FDB03F"
     },
     {
         "grade": 6,
         "rarity": "Epic",
         "coin": 150,
-        "exp": 17
+        "exp": 17,
+        "color": "#FF832B"
     },
     {
         "grade": 7,
         "rarity": "Legendary",
         "coin": 190,
-        "exp": 20
+        "exp": 20,
+        "color": "#FF4537"
     },
     {
         "grade": 8,
         "rarity": "Eternal",
         "coin": 240,
-        "exp": 25
+        "exp": 25,
+        "color": "#FF5089"
     },
     {
         "grade": 9,
         "rarity": "Mythical",
         "coin": 300,
-        "exp": 30
+        "exp": 30,
+        "color": "#9475FF",
+        "gradient": "linear-gradient(135deg, #72C6E8, #9475FF, #976EFC)"
     },
     {
         "grade": 10,
         "rarity": "Exotic",
         "coin": 370,
-        "exp": 37
+        "exp": 37,
+        "color": "#F4CB6C",
+        "gradient": "linear-gradient(180deg, #E9CED0, #F4CB6C, #FA6A59)"
     },
     {
         "grade": 11,
-        "rarity": "Transcend",
+        "rarity": "Transcendence",
         "coin": 500,
-        "exp": 50
+        "exp": 50,
+        "color": "#EFB704",
+        "gradient": "linear-gradient(180deg, #E8AB09, #EFB704, #F79600)"
     },
     {
         "grade": 12,
         "rarity": "Primordial",
         "coin": 800,
-        "exp": 80
+        "exp": 80,
+        "color": "#FFFFFF"
     }
 ]

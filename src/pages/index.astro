@@ -14,44 +14,16 @@ const tools = [
     {
         name: "Experience",
         icon: "📈",
-        description: "Calculate experience requirements and character progression.",
+        description: "Calculate the experience and estimated number of equipment cards needed to reach your target profile level.",
         href: "/calculators/experience",
         enabled: true,
     },
     {
-        name: "Upgrade Costs",
-        icon: "💎",
-        description: "Calculate the resources required for your next upgrades.",
-        href: "/calculators/upgrade-costs",
-        enabled: false,
-    },
-    {
-        name: "Equipment",
+        name: "Twin Blade Assault",
+        description: "Calculate sword mastery upgrade costs, required Master Levels and skill damage progression.",
+        href: "/calculators/sword-mastery",
         icon: "⚔️",
-        description: "Browse equipment rarities, attributes and statistics.",
-        href: "/database/equipment",
-        enabled: false,
-    },
-    {
-        name: "Skills",
-        icon: "✨",
-        description: "Explore available skills and their effects.",
-        href: "/database/skills",
-        enabled: false,
-    },
-    {
-        name: "Pets",
-        icon: "🐾",
-        description: "Discover pets and their bonuses.",
-        href: "/database/pets",
-        enabled: false,
-    },
-    {
-        name: "Stages",
-        icon: "🗺️",
-        description: "Browse stages, monsters and boss statistics.",
-        href: "/database/stages",
-        enabled: false,
+        enabled: true
     },
     {
         name: "Rewards",
@@ -71,7 +43,7 @@ const tools = [
         </p>
 
         <h1 class="text-3xl md:text-5xl font-bold mb-4">
-            Dungeon Sisters Datamine
+            Dungeon Sisters – Tools & Database
         </h1>
 
         <p class="text-muted max-w-2xl leading-relaxed">
@@ -87,7 +59,7 @@ const tools = [
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
 
-            {tools.map((tool) => (
+            {tools.filter(tool => tool.enabled).map((tool) => (
                 <article class:list={[
                     "bg-surface border border-border rounded-xl p-6 transition-colors flex flex-col",
                     tool.enabled ? "hover:border-accent/50" : "opacity-60"
@@ -120,6 +92,22 @@ const tools = [
 
                 </article>
             ))}
+
+            <div class="bg-surface border border-dashed border-border rounded-xl p-6 opacity-60">
+                <div class="text-3xl mb-4">🚧</div>
+
+                <h2 class="text-xl font-semibold mb-2">
+                    Coming Soon
+                </h2>
+
+                <p class="text-muted text-sm">
+                    More tools and game data may be added as development continues.
+                </p>
+
+                <span class="inline-block mt-4 text-sm text-muted">
+                    Work in progress
+                </span>
+            </div>
 
         </div>
     </section>

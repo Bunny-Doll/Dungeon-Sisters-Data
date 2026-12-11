@@ -2,20 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import gearRates from "../../data/gear-rates.json";
 
-const rarityColors = [
-    "#9ca3af",
-    "#65a30d",
-    "#3b82f6",
-    "#a855f7",
-    "#eab308",
-    "#f97316",
-    "#ef4444",
-    "#ec4899",
-    "#8b5cf6",
-    "#06b6d4",
-    "#d4af37",
-    "#64748b"
-];
+import equipmentSell from "../../data/equipment-sell.json";
+
+const rarityColors = equipmentSell.map(row => row.gradient ?? row.color);
+const rarityUnlocks = equipmentSell.map(rarity => {
+    const first = gearRates.find(row => (row.rates[rarity.grade - 1] ?? 0) > 0);
+    return { ...rarity, unlockLevel: first?.level ?? null,
+        initialRate: first?.rates[rarity.grade - 1] ?? 0 };
+});
 ---
 
 <Layout
@@ -32,6 +26,33 @@ const rarityColors = [
             Explore equipment summon probabilities by card level.
         </p>
     </header>
+
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-2">Rarity Unlocks</h2>
+        <p class="text-sm text-muted mb-4">First equipment card level with a non-zero drop chance.</p>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="text-muted border-b border-border">
+                    <tr>
+                        <th class="text-left py-2">Rarity</th>
+                        <th class="text-right py-2">Unlock Level</th>
+                        <th class="text-right py-2">Initial Chance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rarityUnlocks.map(row => (
+                        <tr class="border-b border-border last:border-b-0">
+                            <td class="py-2 font-semibold" style={`color: ${row.color}`}>
+                                {row.rarity}
+                            </td>
+                            <td class="py-2 text-right">{row.unlockLevel === null ? "Unavailable" : `Level ${row.unlockLevel}`}</td>
+                            <td class="py-2 text-right">{row.initialRate}%</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
     <!-- Card level selection and drop rates -->
 
@@ -104,17 +125,17 @@ const rarityColors = [
 
                     <div
                         class="w-2.5 h-2.5 rounded-full shrink-0"
-                        style={`background-color: ${color}`}
+                        style={`background: ${color}`}
                     ></div>
 
-                    <span class="w-20 text-sm shrink-0">
-                        Rarity {index + 1}
+                    <span class="w-28 sm:w-36 text-xs sm:text-sm shrink-0 font-semibold" style={`color: ${equipmentSell[index].color}`}>
+                        {equipmentSell[index].rarity}
                     </span>
 
                     <div class="flex-1 h-3 bg-background rounded-full overflow-hidden">
                         <div
                             class="rate-bar h-full rounded-full transition-all duration-200"
-                            style={`background-color: ${color}; width: 0%`}
+                            style={`background: ${color}; width: 0%`}
                         ></div>
                     </div>
 
@@ -237,7 +258,7 @@ const rarityColors = [
     </section>
 
     <p class="text-xs text-muted mt-6">
-        Data source: TB_EquipLotRate · Game version 1.7.3
+        Data sources: TB_EquipLotRate, TB_EquipSell · Game version 1.7.3
     </p>
 
 </Layout>
@@ -246,20 +267,9 @@ const rarityColors = [
 
     import gearRates from "../../data/gear-rates.json";
 
-    const colors = [
-        "#9ca3af",
-        "#65a30d",
-        "#3b82f6",
-        "#a855f7",
-        "#eab308",
-        "#f97316",
-        "#ef4444",
-        "#ec4899",
-        "#8b5cf6",
-        "#06b6d4",
-        "#d4af37",
-        "#64748b"
-    ];
+    import equipmentSell from "../../data/equipment-sell.json";
+
+    const colors = equipmentSell.map(row => row.gradient ?? row.color);
 
     const levelSelect = document.querySelector<HTMLSelectElement>("#card-level")!;
     const levelSlider = document.querySelector<HTMLInputElement>("#level-slider")!;
@@ -317,8 +327,8 @@ const rarityColors = [
 
         if (highestIndex >= 0) {
 
-            highestRarity.textContent = `Tier ${highestIndex + 1}`;
-            highestRarity.style.color = colors[highestIndex];
+            highestRarity.textContent = equipmentSell[highestIndex].rarity;
+            highestRarity.style.color = equipmentSell[highestIndex].color;
 
             averageRolls.textContent = formatNumber(
                 Math.round(100 / rates[highestIndex]),
@@ -368,9 +378,9 @@ const rarityColors = [
                     <span class="inline-flex items-center gap-2">
                         <span
                             class="w-2.5 h-2.5 rounded-full"
-                            style="background-color: ${colors[index]}"
+                            style="background: ${colors[index]}"
                         ></span>
-                        Tier ${index + 1}
+                        ${equipmentSell[index].rarity}
                     </span>
                 </td>
 

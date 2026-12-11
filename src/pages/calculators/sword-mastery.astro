@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/sword-mastery.json';
+const max = data.length;
+const fmt = (n: number) => n.toLocaleString('en-US');
+const damage = (v: string) => {
+    const n = Number(v);
+    const units = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']] as const;
+    if (n >= 1e15) return n.toExponential(2) + '%';
+    for (const [scale, suffix] of units) if (n >= scale) return (n / scale).toFixed(1) + suffix + '%';
+    return fmt(n) + '%';
+};
+const milestones = data.filter((r,i) => i > 0 && Number(r.damage) / Number(data[i-1].damage) >= 1.9);
+const field = 'w-full bg-background border border-border rounded-lg px-3 py-2';
+---
+<Layout title="Twin Blade Assault Calculator" description="Calculate sword mastery skill upgrade costs, Master Level requirements and damage progression.">
+    <header class="mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-3">Twin Blade Assault Calculator</h1>
+        <p class="text-muted">Plan skill upgrades, compare damage and calculate the Diamonds and Magic Shop Jewels required.</p>
+    </header>
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-4">Upgrade Calculator</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <label class="text-sm">Current skill level<select id="current" class={field}>{data.map(r => <option value={r.level} selected={r.level === 1}>{r.level}</option>)}</select></label>
+            <label class="text-sm">Target skill level<select id="target" class={field}>{data.map(r => <option value={r.level} selected={r.level === 11}>{r.level}</option>)}</select></label>
+            <label class="text-sm">Current Master Level (optional)<input id="master" type="number" min="0" step="1" placeholder="Enter Master Level" class={field}/></label>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button id="next" class="border border-border rounded-lg px-3 py-2 text-sm hover:border-accent cursor-pointer">Next level</button>
+            <button id="milestone" class="border border-border rounded-lg px-3 py-2 text-sm hover:border-accent cursor-pointer">Next damage milestone</button>
+        </div>
+        <div id="results" aria-live="polite" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+                ['Diamonds required','diamonds','text-purple-400'],
+                ['Magic Shop Jewels required','jewels','text-yellow-400'],
+                ['Required Master Level','required',''],
+                ['Additional Master levels needed','remaining',''],
+                ['Current damage','current-damage',''],
+                ['Target damage','target-damage','text-green-400'],
+                ['Relative damage increase','increase','text-green-400'],
+                ['Damage multiplier','multiplier','text-green-400'],
+                ['Next upgrade cost','next-cost',''],
+                ['Next major damage milestone','next-milestone','']
+            ].map(([label,id,color]) => <div class="bg-background border border-border rounded-lg p-4 min-w-0"><p class="text-sm text-muted mb-2">{label}</p><p id={id} class={`text-xl font-bold break-words tabular-nums ${color}`}>—</p></div>)}
+        </div>
+        <p class="text-xs text-muted mt-5">Costs use the current skill level's row; Master requirements use the destination level. Initial skill unlock is not included. Cost-row interpretation is pending final in-game verification.</p>
+    </section>
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-2">Major Damage Milestones</h2>
+        <p class="text-sm text-muted mb-4">Upgrades that multiply damage by at least 1.9.</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3">Skill level</th><th class="text-right py-3">Master Level</th><th class="text-right py-3">Damage multiplier</th><th class="text-right py-3">Damage</th></tr></thead><tbody>
+            {milestones.map(r => <tr class="border-b border-border last:border-0"><td class="py-3">{r.level}</td><td class="text-right">{r.requiredMaster}</td><td class="text-right text-green-400">×{(Number(r.damage)/Number(data[r.level-2].damage)).toFixed(2)}</td><td class="text-right">{damage(r.damage)}</td></tr>)}
+        </tbody></table></div>
+    </section>
+    <section class="bg-surface border border-border rounded-xl p-5 md:p-6">
+        <h2 class="text-xl font-semibold mb-2">Full Upgrade Progression</h2>
+        <p class="text-sm text-muted mb-4">Costs and requirements to reach each destination level.</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Upgrade</th><th class="text-right px-3">Master</th><th class="text-right px-3">Diamonds</th><th class="text-right px-3">Jewels</th><th class="text-right px-3">Damage</th><th class="text-right">Increase</th></tr></thead><tbody>
+            {data.slice(1).map((r,i) => {const prev=data[i]; return <tr class="border-b border-border last:border-0"><td class="py-3 pr-4">{prev.level} → {r.level}</td><td class="text-right px-3">{r.requiredMaster}</td><td class="text-right px-3 text-purple-400">{prev.costItemId===102?fmt(prev.costItemCount):'—'}</td><td class="text-right px-3 text-yellow-400">{prev.costItemId===132?fmt(prev.costItemCount):'—'}</td><td class="text-right px-3" title={`${r.damage}%`}>{damage(r.damage)}</td><td class="text-right text-green-400">+{((Number(r.damage)/Number(prev.damage)-1)*100).toFixed(1)}%</td></tr>;})}
+        </tbody></table></div>
+    </section>
+    <p class="text-xs text-muted mt-6">Data sources: TB_SwordMasterSkillLevel · TB_OpenCondition · TB_Item · Game version 1.7.3. Damage above 1 quadrillion is displayed in scientific notation.</p>
+</Layout>
+<script>
+    import data from '../../data/sword-mastery.json';
+    const current = document.querySelector<HTMLSelectElement>('#current')!;
+    const target = document.querySelector<HTMLSelectElement>('#target')!;
+    const master = document.querySelector<HTMLInputElement>('#master')!;
+    const next = document.querySelector<HTMLButtonElement>('#next')!;
+    const milestone = document.querySelector<HTMLButtonElement>('#milestone')!;
+    const fmt = (n:number) => n.toLocaleString('en-US',{maximumFractionDigits:2});
+    function damage(v:string) {
+        const n=Number(v);
+        if(n>=1e15) return n.toExponential(2)+'%';
+        for(const [scale,suffix] of [[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']] as const) if(n>=scale) return (n/scale).toFixed(1)+suffix+'%';
+        return fmt(n)+'%';
+    }
+    function show(id:string,value:string){document.getElementById(id)!.textContent=value;}
+    function nextMilestone(c:number){return data.find((r,i)=>r.level>c && i>0 && Number(r.damage)/Number(data[i-1].damage)>=1.9);}
+    function update(){
+        const c=Number(current.value);
+        for(const option of target.options) option.disabled=Number(option.value)<c;
+        if(Number(target.value)<c) target.value=String(c);
+        const t=Number(target.value);
+        const costs=data.slice(c-1,t-1);
+        const a=data[c-1], b=data[t-1];
+        const ratio=Number(b.damage)/Number(a.damage);
+        const m=nextMilestone(c);
+        show('diamonds',fmt(costs.filter(r=>r.costItemId===102).reduce((s,r)=>s+r.costItemCount,0)));
+        show('jewels',fmt(costs.filter(r=>r.costItemId===132).reduce((s,r)=>s+r.costItemCount,0)));
+        show('required',String(b.requiredMaster));
+        show('remaining',master.value===''?'—':fmt(Math.max(0,b.requiredMaster-Math.max(0,Math.floor(Number(master.value))))));
+        show('current-damage',damage(a.damage)); show('target-damage',damage(b.damage));
+        show('increase','+'+fmt((ratio-1)*100)+'%'); show('multiplier','×'+fmt(ratio));
+        show('next-cost',c===data.length?'Max level':fmt(a.costItemCount)+(a.costItemId===102?' Diamonds':' Jewels'));
+        show('next-milestone',m?`Lv. ${m.level} · Master ${m.requiredMaster}`:'None');
+        next.disabled=c===data.length; milestone.disabled=!m;
+    }
+    current.addEventListener('change',update); target.addEventListener('change',update); master.addEventListener('input',update);
+    next.addEventListener('click',()=>{target.value=String(Math.min(data.length,Number(current.value)+1));update();});
+    milestone.addEventListener('click',()=>{const m=nextMilestone(Number(current.value));if(m){target.value=String(m.level);update();}});
+    update();
+</script>
