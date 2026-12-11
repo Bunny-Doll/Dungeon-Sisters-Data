@@ -1,43 +1,64 @@
-# Astro Starter Kit: Minimal
+# Dungeon Sisters Data
 
-```sh
-npm create astro@latest -- --template minimal
+An unofficial companion website for **Dungeon Sisters: IDLE RPG**, providing gameplay data, interactive calculators, and useful resources to help players plan their progression.
+
+## 🌐 Live Website
+
+[Visit Dungeon Sisters Data](https://bunny-doll.github.io/Dungeon-Sisters-Data/)
+
+## ✨ Features
+
+- Equipment rarity and drop rate calculator
+- Card level probability tables (levels 1–100)
+- Summon probability calculator
+- Expected equipment drop calculations
+- Responsive, dark-themed interface
+
+## 🚧 Planned Features
+
+- [ ] Character experience calculator
+- [ ] Upgrade cost calculator
+- [ ] Equipment database
+- [ ] Skill database
+- [ ] Pet database
+- [ ] Stage and monster database
+- [ ] Rewards database
+
+## 📊 Game Data
+
+The calculations are based on extracted game data rather than community estimates.
+
+Current data version: **1.7.3**
+
+Data may change with future game updates.
+
+## 🛠️ Built With
+
+- Astro
+- Tailwind CSS
+- TypeScript
+- JSON
+- GitHub Pages
+
+## 💻 Local Development
+
+Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/Bunny-Doll/Dungeon-Sisters-Data.git
+cd Dungeon-Sisters-Data
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 💬 Feedback
 
-## 🚀 Project Structure
+Found incorrect data, encountered a bug, or have a feature suggestion? Feel free to open an issue on this repository.
 
-Inside of your Astro project, you'll see the following folders and files:
+## ⚠️ Disclaimer
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+This is a free, unofficial, community-driven fan project.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+It is not affiliated with, endorsed by, or sponsored by the developers or publishers of Dungeon Sisters: IDLE RPG.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+All game-related intellectual property belongs to its respective owners.
