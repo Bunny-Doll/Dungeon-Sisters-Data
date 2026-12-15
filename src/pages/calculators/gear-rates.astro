@@ -1,4 +1,5 @@
 ---
+import DataSources from "../../components/DataSources.astro";
 import Layout from "../../layouts/Layout.astro";
 import gearRates from "../../data/gear-rates.json";
 
@@ -261,6 +262,8 @@ const rarityUnlocks = equipmentSell.map(rarity => {
         Data sources: TB_EquipLotRate, TB_EquipSell · Game version 1.7.3
     </p>
 
+
+    <DataSources sources={["TB_EquipLotRate", "TB_EquipSell"]} method={"Rarity probabilities are taken from the equipment summon rate table. Expected drops are summons multiplied by the selected rarity probability."} limitations={"Chance of at least one drop assumes independent summons at a fixed card level, without pity or guaranteed drops."} />
 </Layout>
 
 <script>

@@ -1,0 +1,415 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import experience from "../../data/experience.json";
+import gearRates from "../../data/gear-rates.json";
+import equipmentSell from "../../data/equipment-sell.json";
+
+const inputClass = "w-full bg-background border border-border rounded-lg px-4 py-2 mt-2";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Layout title="Player Experience Data">
+<header class="mb-6"><h1 class="text-2xl md:text-4xl font-bold mb-3">Player Experience</h1><p class="text-muted mb-3">All 250 profile levels, exact XP requirements and interactive progression charts. Card estimates assume all summoned equipment is sold.</p><a class="text-accent hover:underline font-semibold" href={`${base}/calculators/experience/`}>Open Experience Calculator →</a></header><section class="bg-surface border border-border rounded-xl p-4 mb-6">            <label>
+                Equipment Card Level
+                <select id="card-level" class={inputClass}>
+                    {gearRates.map(row => (
+                        <option value={row.level}
+                            selected={row.level === 100}>
+                            Level {row.level}
+                        </option>
+                    ))}
+                </select>
+            </label>
+
+</section>    <!-- XP Progression Chart -->
+
+    <section class="bg-surface border border-border rounded-xl p-6 mb-6">
+
+        <h2 class="text-xl font-semibold mb-2">
+            XP Progression Graph
+        </h2>
+
+        <p class="text-muted text-sm mb-5">
+            Explore profile experience requirements across all 250 levels.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+
+            <label class="text-sm">
+                Display
+                <select id="chart-mode" class={inputClass}>
+                    <option value="required">XP to Reach Level</option>
+                    <option value="cumulative">Cumulative XP</option>
+                    <option value="cards">Estimated Cards per Level</option>
+                </select>
+            </label>
+
+            <label class="text-sm">
+                Scale
+                <select id="chart-scale" class={inputClass}>
+                    <option value="linear">Linear</option>
+                    <option value="logarithmic">Logarithmic</option>
+                </select>
+            </label>
+
+            <label class="text-sm">
+                Level Range
+                <select id="chart-range" class={inputClass}>
+                    <option value="1-250">All Levels</option>
+                    <option value="1-50">1–50</option>
+                    <option value="51-100">51–100</option>
+                    <option value="101-150">101–150</option>
+                    <option value="151-200">151–200</option>
+                    <option value="201-250">201–250</option>
+                </select>
+            </label>
+
+        </div>
+
+        <div class="relative h-[420px]">
+            <canvas id="xp-chart"></canvas>
+        </div>
+
+        <div class="flex flex-wrap justify-between items-center gap-3 mt-4">
+            <p class="text-xs text-muted">
+                Scroll or pinch to zoom. Hold Shift and drag to pan.
+            </p>
+
+            <button id="reset-zoom"
+                class="border border-border rounded-lg px-4 py-2 text-sm hover:border-accent cursor-pointer">
+                Reset Zoom
+            </button>
+        </div>
+
+    </section>
+
+    <!-- Detailed XP Table -->
+
+    <section class="bg-surface border border-border rounded-xl p-6">
+
+        <h2 class="text-xl font-semibold mb-5">
+            Detailed XP Table
+        </h2>
+
+        <div class="overflow-auto max-h-[500px]">
+
+            <table class="w-full text-sm">
+
+                <thead class="sticky top-0 bg-surface text-muted">
+                    <tr>
+                        <th class="text-left py-3">Level</th>
+                        <th class="text-right py-3">XP to Reach</th>
+                        <th class="text-right py-3">Cumulative XP</th>
+                        <th class="text-right py-3">Est. Cards</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {experience.map((row, index) => {
+                        const required = index === 0
+                            ? 0
+                            : row.exp - experience[index - 1].exp;
+
+                        return (
+                            <tr class="border-b border-border">
+                                <td class="py-3">{row.level}</td>
+                                <td class="py-3 text-right">
+                                    {required.toLocaleString("en-US")}
+                                </td>
+                                <td class="py-3 text-right">
+                                    {row.exp.toLocaleString("en-US")}
+                                </td>
+                                <td class="py-3 text-right text-accent"
+                                    id={`cards-level-${row.level}`}>
+                                    —
+                                </td>
+                            </tr>
+                        );
+                    })}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+<p class="text-xs text-muted mt-6">Sources: TB_UserLevelExp, TB_EquipSell, TB_EquipLotRate · Version 1.7.3</p></Layout>
+<script>
+
+    import Chart from "chart.js/auto";
+    import zoomPlugin from "chartjs-plugin-zoom";
+
+    import experience from "../../data/experience.json";
+    import gearRates from "../../data/gear-rates.json";
+    import equipmentSell from "../../data/equipment-sell.json";
+
+    Chart.register(zoomPlugin);
+
+    const getInput = (id: string) =>
+        document.getElementById(id) as HTMLInputElement;
+
+    const getSelect = (id: string) =>
+        document.getElementById(id) as HTMLSelectElement;
+
+    const cardLevel = getSelect("card-level");
+    const chartMode = getSelect("chart-mode");
+    const chartScale = getSelect("chart-scale");
+    const chartRange = getSelect("chart-range");
+
+    let averageXp = 0;
+
+    function format(value: number, decimals = 0) {
+        return value.toLocaleString("en-US", {
+            maximumFractionDigits: decimals
+        });
+    }
+
+    function display(id: string, value: string) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    }
+
+    function clamp(value: number, min: number, max: number) {
+        return Math.min(max, Math.max(min, Math.floor(value)));
+    }
+
+    function cumulativeXp(level: number) {
+        return experience.find(row => row.level === level)?.exp ?? 0;
+    }
+
+    function requiredXp(level: number) {
+        if (level <= 1) return 0;
+        return cumulativeXp(level) - cumulativeXp(level - 1);
+    }
+
+    function estimateCards(xp: number) {
+        return averageXp > 0
+            ? Math.ceil(xp / averageXp)
+            : 0;
+    }
+
+    function updateAverageXp() {
+
+        const rates = gearRates.find(
+            row => row.level === Number(cardLevel.value)
+        )?.rates ?? [];
+
+        let weightedXp = 0;
+        let totalRate = 0;
+
+        equipmentSell.forEach(row => {
+
+            const rate = rates[row.grade - 1] ?? 0;
+            const weighted = rate / 100 * row.exp;
+
+            weightedXp += weighted;
+            totalRate += rate;
+
+            display(`rate-${row.grade}`, `${format(rate, 3)}%`);
+            display(`weighted-${row.grade}`, format(weighted, 5));
+
+        });
+
+        // const bonus = Math.max(0, Number(bonusXp.value) || 0);
+
+       /*  averageXp = totalRate > 0
+            ? weightedXp / (totalRate / 100) * (1 + bonus / 100)
+            : 0; */
+
+        averageXp = totalRate > 0
+            ? weightedXp / (totalRate / 100)
+            : 0;
+
+        display("total-rate", `${format(totalRate, 3)}%`);
+        display("total-weighted", format(weightedXp, 5));
+        display("average-xp", format(averageXp, 4));
+
+    }
+
+    // Interactive XP chart
+
+    const canvas = document.getElementById("xp-chart") as HTMLCanvasElement;
+
+    const chart = new Chart(canvas, {
+
+        type: "line",
+
+        data: {
+            datasets: [{
+                label: "XP",
+                data: [] as { x: number; y: number }[],
+                borderColor: "#c4b5fd",
+                backgroundColor: "rgba(196, 181, 253, 0.12)",
+                borderWidth: 2,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                fill: true,
+                tension: 0
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: "nearest",
+                intersect: false,
+                axis: "x"
+            },
+
+            scales: {
+
+                x: {
+                    type: "linear",
+                    title: {
+                        display: true,
+                        text: "Profile Level",
+                        color: "#a1a1aa"
+                    },
+                    ticks: {
+                        color: "#a1a1aa",
+                        precision: 0
+                    },
+                    grid: {
+                        color: "#30303f"
+                    }
+                },
+
+                y: {
+                    type: "linear",
+                    ticks: {
+                        color: "#a1a1aa",
+                        callback: value => Number(value).toLocaleString(
+                            "en-US",
+                            { notation: "compact" }
+                        )
+                    },
+                    grid: {
+                        color: "#30303f"
+                    }
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+                    labels: {
+                        color: "#e4e4e7"
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        title: items => `Level ${items[0].parsed.x}`,
+                        label: item =>
+                            `${item.dataset.label}: ${format(item.parsed.y ?? 0)}`
+                    }
+                },
+
+                zoom: {
+                    pan: {
+                        enabled: true,
+                        mode: "x",
+                        modifierKey: "shift"
+                    },
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: "x"
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+    function updateChart() {
+
+        const [min, max] = chartRange.value.split("-").map(Number);
+
+        const mode = chartMode.value;
+        const logarithmic = chartScale.value === "logarithmic";
+
+        const points = experience
+            .filter(row => row.level >= min && row.level <= max)
+            .map(row => {
+
+                let value = requiredXp(row.level);
+
+                if (mode === "cumulative") {
+                    value = row.exp;
+                }
+
+                if (mode === "cards") {
+                    value = estimateCards(value);
+                }
+
+                return {
+                    x: row.level,
+                    y: value
+                };
+
+            })
+            .filter(point => !logarithmic || point.y > 0);
+
+        chart.resetZoom();
+
+        chart.data.datasets[0].data = points;
+
+        chart.data.datasets[0].label =
+            mode === "cumulative" ? "Cumulative XP" :
+            mode === "cards" ? "Estimated Cards" :
+            "XP to Reach Level";
+
+        chart.options.scales!.x!.min = min;
+        chart.options.scales!.x!.max = max;
+
+        chart.options.scales!.y!.type =
+            logarithmic ? "logarithmic" : "linear";
+
+        chart.update();
+
+    }
+
+
+    function updateData() {
+        updateAverageXp();
+        experience.forEach(row => display(`cards-level-${row.level}`, format(estimateCards(requiredXp(row.level)))));
+        updateChart();
+    }
+    cardLevel.addEventListener("change", updateData);
+    [chartMode, chartScale, chartRange].forEach(select => select.addEventListener("change", updateChart));
+    document.getElementById("reset-zoom")?.addEventListener("click", () => chart.resetZoom());
+    updateData();
+</script>
+<style is:global>
+    @media (max-width: 767px) {
+        main:has(#xp-chart) { min-width: 0; }
+        main:has(#xp-chart) header { margin-bottom: 1.5rem; }
+        main:has(#xp-chart) header h1 { font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }
+        main:has(#xp-chart) section.bg-surface, main:has(#xp-chart) section > div.bg-surface { padding: 1rem; min-width: 0; }
+        main:has(#xp-chart) section label { min-width: 0; }
+        main:has(#xp-chart) section input:not([type="range"]), main:has(#xp-chart) section select, main:has(#xp-chart) section button { min-height: 44px; max-width: 100%; }
+        main:has(#xp-chart) section input:not([type="range"]), main:has(#xp-chart) section select { font-size: 16px; min-width: 0; }
+        main:has(#xp-chart) section .overflow-x-auto, main:has(#xp-chart) section .overflow-auto { max-width: 100%; }
+        main:has(#xp-chart) section table { white-space: nowrap; }
+        main:has(#xp-chart) section table th:not(:last-child), main:has(#xp-chart) section table td:not(:last-child) { padding-right: 0.75rem; }
+        main:has(#xp-chart) section table th, main:has(#xp-chart) section table td { font-size: 0.8125rem; }
+        main:has(#xp-chart) section .tabular-nums { overflow-wrap: anywhere; }
+        main:has(#xp-chart) #xp-chart { max-width: 100%; }
+        main:has(#xp-chart) .relative:has(> #xp-chart) { height: 280px; min-width: 0; }
+        main:has(#xp-chart) section .bg-background.rounded-xl { padding: 1rem; min-width: 0; }
+        main:has(#xp-chart) section .bg-background.rounded-xl > p:last-child { font-size: 1.25rem; overflow-wrap: anywhere; }
+        main:has(#xp-chart) section table { min-width: 460px; }
+    }
+</style>

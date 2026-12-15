@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/awakening.json';
+const icons: Record<number,string> = {0:'final',1:'normal',2:'skill',3:'merc',4:'ally',5:'boss'};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Layout title="Awakening Simulator">
+<header class="mb-6"><h1 class="text-3xl md:text-4xl font-bold mb-2">Awakening Simulator</h1><p class="text-muted">Explore awakening rolls and reset costs before spending resources in-game.</p></header>
+<div class="rounded-xl border border-border bg-surface p-4 md:p-6 space-y-4">
+<p class="text-sm text-muted">Simulation assumptions: equal chance among stats below level 30; capped stats are excluded. These rules are not verified. Costs and stat values are datamined from version 1.7.3.</p>
+<p class="text-sm text-muted">Select the stats you want your rolls to land on.</p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+{data.stats.map((s,i)=><label class="awake-stat-card border border-border rounded-lg p-3 cursor-pointer"><input type="checkbox" class="awake-stat accent-violet-400" checked={i<2}/><span class="ml-2 font-semibold inline-flex items-center gap-2">{icons[i] && <img src={`${base}/images/awakening/${icons[i]}.png`} alt="" class="w-9 h-9 object-contain"/>}{s.name}</span><div class="mt-2 text-accent text-xl" id={`awake-level-${i}`}>Lv. 0</div><div class="text-sm text-muted" id={`awake-value-${i}`}>0</div></label>)}
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<label>Target Awakening Level<input id="awake-target" type="number" min="1" max="180" value="10" class="awake-input"/></label>
+<label>Minimum Desired Rolls (%)<input id="awake-percent" type="number" min="0" max="100" value="50" class="awake-input"/><span id="awake-required" class="block text-xs text-muted mt-1"></span></label>
+<label>Available Reset Tickets<input id="awake-tickets" type="number" min="0" max="100000" value="0" class="awake-input"/><span class="block text-xs text-muted mt-1">Used before diamonds. Stones are refunded on reset.</span></label>
+<label>Reset Strategy<select id="awake-mode" class="awake-input"><option value="normal">Normal</option><option value="checkpoint">Checkpoint</option><option value="manual">Manual</option></select><span id="awake-mode-help" class="block text-xs text-muted mt-1"></span></label>
+<label id="awake-checkpoint-field" hidden>Early Reset Level<input id="awake-checkpoint" type="number" min="1" max="179" value="5" class="awake-input"/></label>
+<label id="awake-min-field" hidden>Minimum Desired Rolls at Checkpoint<input id="awake-min" type="number" min="0" max="180" value="2" class="awake-input"/></label>
+</div>
+<p id="awake-theory" class="text-sm text-muted"></p>
+<div class="flex flex-wrap gap-2"><button id="awake-run" class="awake-button">Instant simulation</button><button id="awake-auto" class="awake-button">Auto Roll (3/s)</button><button id="awake-step" class="awake-button">Roll once</button><button id="awake-reset" class="awake-button">Reset attempt</button><button id="awake-clear" class="awake-button">Clear session</button></div>
+<div class="flex flex-wrap gap-2 items-center"><select id="awake-count" class="bg-background border border-border rounded-lg p-2"><option>100</option><option>1000</option><option>10000</option></select><button id="awake-compare" class="awake-button">Compare strategies</button><span class="text-xs text-muted">Uses the checkpoint settings saved in Checkpoint mode.</span></div>
+<p id="awake-last-failure" class="awake-last-failure" hidden></p>
+<p id="awake-status" role="status" class="awake-status" aria-live="polite"></p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">{['Diamonds spent','Resets','Stones invested','Desired rolls'].map((s,i)=><div class="bg-background rounded-lg p-3"><p class="text-muted text-sm">{s}</p><p id={`awake-result-${i}`} class="text-xl font-bold">0</p></div>)}</div>
+<pre id="awake-comparison" class="whitespace-pre-wrap text-sm text-muted"></pre>
+<details><summary class="cursor-pointer text-accent">Roll history (latest attempt)</summary><p id="awake-history" class="text-sm mt-2 break-words"></p></details>
+</div>
+<section class="mt-8"><h2 class="text-xl font-bold mb-3">Awakening costs</h2><div class="overflow-auto max-h-96 border border-border rounded-lg"><table class="w-full text-sm text-right"><thead class="sticky top-0 bg-surface"><tr>{['Level','Stones','Total / refund','Reset diamonds'].map(s=><th class="p-3">{s}</th>)}</tr></thead><tbody>{data.cost.map(r=><tr class="border-t border-border"><td class="p-2">{r.level}</td><td class="p-2">{r.stones.toLocaleString()}</td><td class="p-2">{r.refund.toLocaleString()}</td><td class="p-2">{r.diamonds.toLocaleString()}</td></tr>)}</tbody></table></div></section>
+</Layout>
+<style>
+.awake-stat-card:has(input:checked){border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 8%,transparent)}.awake-last-failure{color:#fca5a5;font-size:.875rem;border-left:3px solid #ef4444;padding:.5rem .75rem;background:#450a0a}.awake-input{display:block;width:100%;margin-top:.4rem;padding:.6rem;background:var(--color-background);border:1px solid var(--color-border);border-radius:.5rem}.awake-button{padding:.6rem .9rem;border:1px solid var(--color-border);border-radius:.5rem;background:var(--color-background);color:var(--color-accent);cursor:pointer}.awake-button:hover{border-color:var(--color-accent)}
+.awake-status{padding: .8rem 1rem;border-radius:.5rem;font-weight:700;color:var(--color-accent);border:1px solid var(--color-border)}.awake-status:empty{display:none}.awake-status[data-state="fail"]{color:#fca5a5;background:#450a0a;border-color:#ef4444;font-size:1.15rem}.awake-status[data-state="success"]{color:#86efac;background:#052e16;border-color:#22c55e}.awake-button:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<script>
+import data from '../../data/awakening.json';
+import {roll,hits,attempt,theory} from '../../utils/awakening';
+import {formatNumber} from '../../utils/formatNumber';
+const el=(id:string)=>document.getElementById('awake-'+id)!;
+const num=(id:string,min:number,max:number)=>Math.max(min,Math.min(max,Math.floor(Number((el(id) as HTMLInputElement).value)||0)));
+const mode=()=> (el('mode') as HTMLSelectElement).value;
+function config(checkpoint=mode()==='checkpoint') {const target=num('target',1,180);const cp=checkpoint?num('checkpoint',1,Math.max(1,target-1)):0;return {target,required:Math.ceil(target*num('percent',0,100)/100),selected:Array.from(document.querySelectorAll<HTMLInputElement>('.awake-stat')).map(x=>x.checked),checkpoint:cp,checkpointRequired:cp?num('min',0,cp):0,tickets:num('tickets',0,100000)}}
+let levels=Array(6).fill(0),history:number[]=[],diamonds=0,resets=0,ticketsUsed=0;
+const fmt=(n:number)=>Number.isFinite(n)?Math.round(n).toLocaleString():'Impossible';
+function show(){const c=config();el("checkpoint-field").hidden=mode()!=="checkpoint";el("min-field").hidden=mode()!=="checkpoint";el("required").textContent=`At least ${c.required} of ${c.target} rolls must hit selected stats.`;el("mode-help").textContent=mode()==="checkpoint"?"Reset early if the checkpoint requirement is missed.":mode()==="manual"?"Roll once and reset manually.":"Evaluate at the target; auto roll also resets mathematically impossible attempts.";levels.forEach((v,i)=>{el('level-'+i).textContent='Lv. '+v;el('value-'+i).textContent=formatNumber(data.stats[i].values[v])});el('result-0').textContent=fmt(diamonds);el('result-1').textContent=fmt(resets);el('result-2').textContent=fmt(data.cost[history.length-1]?.refund??0);el('result-3').textContent=hits(levels,c.selected)+' / '+history.length;el('history').textContent=history.map(i=>data.stats[i].name).join(' → ');const t=theory(c,data.cost);el('theory').textContent=`Required: ${c.required}/${c.target}. `+(t?`Success Chance per Attempt: ${(t.success*100).toFixed(3)}%. Average Diamond Cost (no tickets): ${fmt(t.diamonds)}.`:'Exact probability unavailable above level 30; use simulation.');}
+function clear(){el("last-failure").hidden=true;el("last-failure").textContent="";stopAuto();pendingReset=false;levels=Array(6).fill(0);history=[];diamonds=0;resets=0;ticketsUsed=0;status('');el('comparison').textContent='';show()}
+function reset(render=true){if(!history.length)return;if(ticketsUsed<config().tickets)ticketsUsed++;else diamonds+=data.cost[history.length-1].diamonds;resets++;levels=Array(6).fill(0);history=[];if(render)show()}
+function feasible(c:ReturnType<typeof config>){return c.required<=30*c.selected.filter(Boolean).length&&c.checkpointRequired<=30*c.selected.filter(Boolean).length&&c.checkpointRequired<=c.checkpoint&&c.checkpoint<=c.target}
+let timer: ReturnType<typeof setInterval> | undefined;
+let pendingReset=false;
+function status(message:string,state=''){el('status').textContent=message;el('status').dataset.state=state;if(state==='fail'&&message.startsWith('TARGET MISSED')){el('last-failure').textContent='Last failed attempt: '+message.replace(' · resetting next tick','');el('last-failure').hidden=false;}}
+function stopAuto(){if(timer!==undefined)clearInterval(timer);timer=undefined;el('auto').textContent='Auto Roll (3/s)';for(const id of ['step','reset','run','compare']) (el(id) as HTMLButtonElement).disabled=false;}
+function step(automatic=false){const c=config();if(history.length>=c.target)return;const i=roll(levels);if(i<0){stopAuto();return}history.push(i);show();const h=hits(levels,c.selected),n=history.length;
+ if(n===c.target&&h>=c.required){status(`Success — ${h}/${n} desired rolls`,'success');stopAuto();return;}
+ if(n===c.target||(automatic&&((n===c.checkpoint&&h<c.checkpointRequired)||h+c.target-n<c.required))){status(`TARGET MISSED — ${h}/${n} desired rolls${automatic?' · resetting next tick':''}`,'fail');pendingReset=true;return;}
+ status('Rolled '+data.stats[i].name);}
+el('step').onclick=()=>step();
+el('reset').onclick=()=>{reset();pendingReset=false;status('Attempt reset');};el('clear').onclick=()=>{pendingReset=false;clear()};
+el('auto').onclick=()=>{if(timer!==undefined){stopAuto();return}const c=config();if(mode()==='manual'){status('Choose Normal or Checkpoint mode for automatic resets.','fail');return}if(!feasible(c)){status('Impossible target','fail');return}if(history.length===c.target&&hits(levels,c.selected)>=c.required){status('Target already reached. Clear session to start again.','success');return}pendingReset=history.length===c.target|| (history.length>0&&pendingReset);el('auto').textContent='Pause Auto Roll';for(const id of ['step','reset','run','compare']) (el(id) as HTMLButtonElement).disabled=true;timer=setInterval(()=>{if(pendingReset){reset();pendingReset=false;status('Attempt reset — rolling again');return}step(true);if(resets>=10000){stopAuto();status('Stopped after 10,000 resets.','fail')}},1000/3);};
+el('run').onclick=()=>{clear();pendingReset=false;const c=config();if(!feasible(c)){status('Impossible target','fail');return}for(let i=0;i<10000;i++){const a=attempt(c,data.cost);levels=a.levels;history=a.history;if(a.success){status(`Success after ${i+1} attempts`,'success');show();return}if(i<9999)reset(false)}status('TARGET MISSED — stopped after 10,000 attempts without success.','fail');show()};
+el('compare').onclick=()=>{const n=Number((el('count') as HTMLSelectElement).value);const lines=[];for(const checkpoint of [false,true]){const c=config(checkpoint);if(!feasible(c)){lines.push('Impossible target');continue}let successes=0,failedCost=0,failedStones=0;for(let i=0;i<n;i++){const a=attempt(c,data.cost);if(a.success)successes++;else{failedCost+=a.reset;failedStones+=a.stones}}lines.push(`${checkpoint?'Checkpoint':'Normal'}: ${successes}/${n} successful attempts\nEstimated diamonds per success (no tickets): ${successes?fmt(failedCost/successes):'Not estimable'}\nRefunded stones per success: ${successes?fmt(failedStones/successes):'Not estimable'}`)}el('comparison').textContent=lines.join('\n\n')};
+document.querySelectorAll('.awake-input,.awake-stat').forEach(x=>x.addEventListener('change',clear));show();
+</script>

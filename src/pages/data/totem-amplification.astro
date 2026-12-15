@@ -1,0 +1,9 @@
+---
+import DataSources from "../../components/DataSources.astro";
+import Layout from "../../layouts/Layout.astro";
+import data from "../../data/totem-amplification.json";
+const fmt = (n: number) => n.toLocaleString("en-US");
+---
+<Layout title="Totem Amplification"><header class="mb-6"><h1 class="text-2xl md:text-4xl font-bold mb-3">Totem Amplification</h1><p class="text-muted mb-3">Damage amplification is unlocked when all equipped slots reach the listed enhancement level. Individual slot stats are shown separately; the final combat damage formula is unverified.</p></header><section class="bg-surface border border-border rounded-xl p-4 md:p-6"><div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Enhancement</th><th class="text-left py-3 pr-4">Additional Totem Stats (UI)</th><th class="text-left py-3 pr-4">Totem DMG Amplification</th><th class="text-left py-3 pr-4">Increase</th></tr></thead><tbody>{data.map((r,i) => <tr class:list={["border-b border-border",r.level%5===0 && "bg-accent/10 font-semibold"]}><td class="py-3 pr-4">+{r.level}</td><td class="pr-4">×{r.slotStat}%</td><td class="pr-4 text-accent">{fmt(r.amplification)}</td><td class="pr-4">+{fmt(r.amplification-(data[i-1]?.amplification ?? 0))}</td></tr>)}</tbody></table></div></section><p class="text-xs text-muted mt-6">Source: TB_TotemSlotEnhanceStat. Amplification is a raw stat, not a verified final damage multiplier. · Game version 1.7.3</p>
+    <DataSources sources={["TB_TotemSlotEnhanceStat", "TB_Localize"]} method={"Individual slot stats use levelStat; damage amplification uses setBonusStat. The table shows the amplification threshold when all slots reach the listed level."} limitations={"The final combat damage formula and interaction with mismatched sword elements are not verified. Amplification is displayed as a raw stat, not a final damage multiplier."} />
+</Layout>

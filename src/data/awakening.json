@@ -1,0 +1,1302 @@
+{
+  "cost": [
+    {
+      "level": 1,
+      "stones": 1,
+      "refund": 1,
+      "diamonds": 5000
+    },
+    {
+      "level": 2,
+      "stones": 1,
+      "refund": 2,
+      "diamonds": 6000
+    },
+    {
+      "level": 3,
+      "stones": 2,
+      "refund": 4,
+      "diamonds": 7000
+    },
+    {
+      "level": 4,
+      "stones": 2,
+      "refund": 6,
+      "diamonds": 8000
+    },
+    {
+      "level": 5,
+      "stones": 3,
+      "refund": 9,
+      "diamonds": 9000
+    },
+    {
+      "level": 6,
+      "stones": 4,
+      "refund": 13,
+      "diamonds": 10000
+    },
+    {
+      "level": 7,
+      "stones": 5,
+      "refund": 18,
+      "diamonds": 11000
+    },
+    {
+      "level": 8,
+      "stones": 6,
+      "refund": 24,
+      "diamonds": 12000
+    },
+    {
+      "level": 9,
+      "stones": 7,
+      "refund": 31,
+      "diamonds": 13000
+    },
+    {
+      "level": 10,
+      "stones": 8,
+      "refund": 39,
+      "diamonds": 14000
+    },
+    {
+      "level": 11,
+      "stones": 9,
+      "refund": 48,
+      "diamonds": 15000
+    },
+    {
+      "level": 12,
+      "stones": 10,
+      "refund": 58,
+      "diamonds": 16000
+    },
+    {
+      "level": 13,
+      "stones": 11,
+      "refund": 69,
+      "diamonds": 17000
+    },
+    {
+      "level": 14,
+      "stones": 12,
+      "refund": 81,
+      "diamonds": 18000
+    },
+    {
+      "level": 15,
+      "stones": 13,
+      "refund": 94,
+      "diamonds": 19000
+    },
+    {
+      "level": 16,
+      "stones": 14,
+      "refund": 108,
+      "diamonds": 20000
+    },
+    {
+      "level": 17,
+      "stones": 15,
+      "refund": 123,
+      "diamonds": 21000
+    },
+    {
+      "level": 18,
+      "stones": 16,
+      "refund": 139,
+      "diamonds": 22000
+    },
+    {
+      "level": 19,
+      "stones": 17,
+      "refund": 156,
+      "diamonds": 23000
+    },
+    {
+      "level": 20,
+      "stones": 18,
+      "refund": 174,
+      "diamonds": 24000
+    },
+    {
+      "level": 21,
+      "stones": 19,
+      "refund": 193,
+      "diamonds": 25000
+    },
+    {
+      "level": 22,
+      "stones": 20,
+      "refund": 213,
+      "diamonds": 26000
+    },
+    {
+      "level": 23,
+      "stones": 21,
+      "refund": 234,
+      "diamonds": 27000
+    },
+    {
+      "level": 24,
+      "stones": 22,
+      "refund": 256,
+      "diamonds": 28000
+    },
+    {
+      "level": 25,
+      "stones": 23,
+      "refund": 279,
+      "diamonds": 29000
+    },
+    {
+      "level": 26,
+      "stones": 24,
+      "refund": 303,
+      "diamonds": 30000
+    },
+    {
+      "level": 27,
+      "stones": 25,
+      "refund": 328,
+      "diamonds": 31000
+    },
+    {
+      "level": 28,
+      "stones": 26,
+      "refund": 354,
+      "diamonds": 32000
+    },
+    {
+      "level": 29,
+      "stones": 27,
+      "refund": 381,
+      "diamonds": 33000
+    },
+    {
+      "level": 30,
+      "stones": 28,
+      "refund": 409,
+      "diamonds": 34000
+    },
+    {
+      "level": 31,
+      "stones": 29,
+      "refund": 438,
+      "diamonds": 35000
+    },
+    {
+      "level": 32,
+      "stones": 30,
+      "refund": 468,
+      "diamonds": 36000
+    },
+    {
+      "level": 33,
+      "stones": 31,
+      "refund": 499,
+      "diamonds": 37000
+    },
+    {
+      "level": 34,
+      "stones": 32,
+      "refund": 531,
+      "diamonds": 38000
+    },
+    {
+      "level": 35,
+      "stones": 33,
+      "refund": 564,
+      "diamonds": 39000
+    },
+    {
+      "level": 36,
+      "stones": 34,
+      "refund": 598,
+      "diamonds": 40000
+    },
+    {
+      "level": 37,
+      "stones": 35,
+      "refund": 633,
+      "diamonds": 41000
+    },
+    {
+      "level": 38,
+      "stones": 36,
+      "refund": 669,
+      "diamonds": 42000
+    },
+    {
+      "level": 39,
+      "stones": 37,
+      "refund": 706,
+      "diamonds": 43000
+    },
+    {
+      "level": 40,
+      "stones": 38,
+      "refund": 744,
+      "diamonds": 44000
+    },
+    {
+      "level": 41,
+      "stones": 39,
+      "refund": 783,
+      "diamonds": 45000
+    },
+    {
+      "level": 42,
+      "stones": 40,
+      "refund": 823,
+      "diamonds": 46000
+    },
+    {
+      "level": 43,
+      "stones": 41,
+      "refund": 864,
+      "diamonds": 47000
+    },
+    {
+      "level": 44,
+      "stones": 42,
+      "refund": 906,
+      "diamonds": 48000
+    },
+    {
+      "level": 45,
+      "stones": 43,
+      "refund": 949,
+      "diamonds": 49000
+    },
+    {
+      "level": 46,
+      "stones": 44,
+      "refund": 993,
+      "diamonds": 50000
+    },
+    {
+      "level": 47,
+      "stones": 45,
+      "refund": 1038,
+      "diamonds": 51000
+    },
+    {
+      "level": 48,
+      "stones": 46,
+      "refund": 1084,
+      "diamonds": 52000
+    },
+    {
+      "level": 49,
+      "stones": 47,
+      "refund": 1131,
+      "diamonds": 53000
+    },
+    {
+      "level": 50,
+      "stones": 48,
+      "refund": 1179,
+      "diamonds": 54000
+    },
+    {
+      "level": 51,
+      "stones": 49,
+      "refund": 1228,
+      "diamonds": 55000
+    },
+    {
+      "level": 52,
+      "stones": 50,
+      "refund": 1278,
+      "diamonds": 56000
+    },
+    {
+      "level": 53,
+      "stones": 51,
+      "refund": 1329,
+      "diamonds": 57000
+    },
+    {
+      "level": 54,
+      "stones": 52,
+      "refund": 1381,
+      "diamonds": 58000
+    },
+    {
+      "level": 55,
+      "stones": 53,
+      "refund": 1434,
+      "diamonds": 59000
+    },
+    {
+      "level": 56,
+      "stones": 54,
+      "refund": 1488,
+      "diamonds": 60000
+    },
+    {
+      "level": 57,
+      "stones": 55,
+      "refund": 1543,
+      "diamonds": 61000
+    },
+    {
+      "level": 58,
+      "stones": 56,
+      "refund": 1599,
+      "diamonds": 62000
+    },
+    {
+      "level": 59,
+      "stones": 57,
+      "refund": 1656,
+      "diamonds": 63000
+    },
+    {
+      "level": 60,
+      "stones": 58,
+      "refund": 1714,
+      "diamonds": 64000
+    },
+    {
+      "level": 61,
+      "stones": 59,
+      "refund": 1773,
+      "diamonds": 65000
+    },
+    {
+      "level": 62,
+      "stones": 60,
+      "refund": 1833,
+      "diamonds": 66000
+    },
+    {
+      "level": 63,
+      "stones": 61,
+      "refund": 1894,
+      "diamonds": 67000
+    },
+    {
+      "level": 64,
+      "stones": 62,
+      "refund": 1956,
+      "diamonds": 68000
+    },
+    {
+      "level": 65,
+      "stones": 63,
+      "refund": 2019,
+      "diamonds": 69000
+    },
+    {
+      "level": 66,
+      "stones": 64,
+      "refund": 2083,
+      "diamonds": 70000
+    },
+    {
+      "level": 67,
+      "stones": 65,
+      "refund": 2148,
+      "diamonds": 71000
+    },
+    {
+      "level": 68,
+      "stones": 66,
+      "refund": 2214,
+      "diamonds": 72000
+    },
+    {
+      "level": 69,
+      "stones": 67,
+      "refund": 2281,
+      "diamonds": 73000
+    },
+    {
+      "level": 70,
+      "stones": 68,
+      "refund": 2349,
+      "diamonds": 74000
+    },
+    {
+      "level": 71,
+      "stones": 69,
+      "refund": 2418,
+      "diamonds": 75000
+    },
+    {
+      "level": 72,
+      "stones": 70,
+      "refund": 2488,
+      "diamonds": 76000
+    },
+    {
+      "level": 73,
+      "stones": 71,
+      "refund": 2559,
+      "diamonds": 77000
+    },
+    {
+      "level": 74,
+      "stones": 72,
+      "refund": 2631,
+      "diamonds": 78000
+    },
+    {
+      "level": 75,
+      "stones": 73,
+      "refund": 2704,
+      "diamonds": 79000
+    },
+    {
+      "level": 76,
+      "stones": 74,
+      "refund": 2778,
+      "diamonds": 80000
+    },
+    {
+      "level": 77,
+      "stones": 75,
+      "refund": 2853,
+      "diamonds": 81000
+    },
+    {
+      "level": 78,
+      "stones": 76,
+      "refund": 2929,
+      "diamonds": 82000
+    },
+    {
+      "level": 79,
+      "stones": 77,
+      "refund": 3006,
+      "diamonds": 83000
+    },
+    {
+      "level": 80,
+      "stones": 78,
+      "refund": 3084,
+      "diamonds": 84000
+    },
+    {
+      "level": 81,
+      "stones": 79,
+      "refund": 3163,
+      "diamonds": 85000
+    },
+    {
+      "level": 82,
+      "stones": 80,
+      "refund": 3243,
+      "diamonds": 86000
+    },
+    {
+      "level": 83,
+      "stones": 81,
+      "refund": 3324,
+      "diamonds": 87000
+    },
+    {
+      "level": 84,
+      "stones": 82,
+      "refund": 3406,
+      "diamonds": 88000
+    },
+    {
+      "level": 85,
+      "stones": 83,
+      "refund": 3489,
+      "diamonds": 89000
+    },
+    {
+      "level": 86,
+      "stones": 84,
+      "refund": 3573,
+      "diamonds": 90000
+    },
+    {
+      "level": 87,
+      "stones": 85,
+      "refund": 3658,
+      "diamonds": 91000
+    },
+    {
+      "level": 88,
+      "stones": 86,
+      "refund": 3744,
+      "diamonds": 92000
+    },
+    {
+      "level": 89,
+      "stones": 87,
+      "refund": 3831,
+      "diamonds": 93000
+    },
+    {
+      "level": 90,
+      "stones": 88,
+      "refund": 3919,
+      "diamonds": 94000
+    },
+    {
+      "level": 91,
+      "stones": 89,
+      "refund": 4008,
+      "diamonds": 95000
+    },
+    {
+      "level": 92,
+      "stones": 90,
+      "refund": 4098,
+      "diamonds": 96000
+    },
+    {
+      "level": 93,
+      "stones": 91,
+      "refund": 4189,
+      "diamonds": 97000
+    },
+    {
+      "level": 94,
+      "stones": 92,
+      "refund": 4281,
+      "diamonds": 98000
+    },
+    {
+      "level": 95,
+      "stones": 93,
+      "refund": 4374,
+      "diamonds": 99000
+    },
+    {
+      "level": 96,
+      "stones": 94,
+      "refund": 4468,
+      "diamonds": 100000
+    },
+    {
+      "level": 97,
+      "stones": 95,
+      "refund": 4563,
+      "diamonds": 101000
+    },
+    {
+      "level": 98,
+      "stones": 96,
+      "refund": 4659,
+      "diamonds": 102000
+    },
+    {
+      "level": 99,
+      "stones": 97,
+      "refund": 4756,
+      "diamonds": 103000
+    },
+    {
+      "level": 100,
+      "stones": 98,
+      "refund": 4854,
+      "diamonds": 104000
+    },
+    {
+      "level": 101,
+      "stones": 99,
+      "refund": 4953,
+      "diamonds": 105000
+    },
+    {
+      "level": 102,
+      "stones": 100,
+      "refund": 5053,
+      "diamonds": 106000
+    },
+    {
+      "level": 103,
+      "stones": 101,
+      "refund": 5154,
+      "diamonds": 107000
+    },
+    {
+      "level": 104,
+      "stones": 102,
+      "refund": 5256,
+      "diamonds": 108000
+    },
+    {
+      "level": 105,
+      "stones": 103,
+      "refund": 5359,
+      "diamonds": 109000
+    },
+    {
+      "level": 106,
+      "stones": 104,
+      "refund": 5463,
+      "diamonds": 110000
+    },
+    {
+      "level": 107,
+      "stones": 105,
+      "refund": 5568,
+      "diamonds": 111000
+    },
+    {
+      "level": 108,
+      "stones": 106,
+      "refund": 5674,
+      "diamonds": 112000
+    },
+    {
+      "level": 109,
+      "stones": 107,
+      "refund": 5781,
+      "diamonds": 113000
+    },
+    {
+      "level": 110,
+      "stones": 108,
+      "refund": 5889,
+      "diamonds": 114000
+    },
+    {
+      "level": 111,
+      "stones": 109,
+      "refund": 5998,
+      "diamonds": 115000
+    },
+    {
+      "level": 112,
+      "stones": 110,
+      "refund": 6108,
+      "diamonds": 116000
+    },
+    {
+      "level": 113,
+      "stones": 111,
+      "refund": 6219,
+      "diamonds": 117000
+    },
+    {
+      "level": 114,
+      "stones": 112,
+      "refund": 6331,
+      "diamonds": 118000
+    },
+    {
+      "level": 115,
+      "stones": 113,
+      "refund": 6444,
+      "diamonds": 119000
+    },
+    {
+      "level": 116,
+      "stones": 114,
+      "refund": 6558,
+      "diamonds": 120000
+    },
+    {
+      "level": 117,
+      "stones": 115,
+      "refund": 6673,
+      "diamonds": 121000
+    },
+    {
+      "level": 118,
+      "stones": 116,
+      "refund": 6789,
+      "diamonds": 122000
+    },
+    {
+      "level": 119,
+      "stones": 117,
+      "refund": 6906,
+      "diamonds": 123000
+    },
+    {
+      "level": 120,
+      "stones": 118,
+      "refund": 7024,
+      "diamonds": 124000
+    },
+    {
+      "level": 121,
+      "stones": 119,
+      "refund": 7143,
+      "diamonds": 125000
+    },
+    {
+      "level": 122,
+      "stones": 120,
+      "refund": 7263,
+      "diamonds": 126000
+    },
+    {
+      "level": 123,
+      "stones": 121,
+      "refund": 7384,
+      "diamonds": 127000
+    },
+    {
+      "level": 124,
+      "stones": 122,
+      "refund": 7506,
+      "diamonds": 128000
+    },
+    {
+      "level": 125,
+      "stones": 123,
+      "refund": 7629,
+      "diamonds": 129000
+    },
+    {
+      "level": 126,
+      "stones": 124,
+      "refund": 7753,
+      "diamonds": 130000
+    },
+    {
+      "level": 127,
+      "stones": 125,
+      "refund": 7878,
+      "diamonds": 131000
+    },
+    {
+      "level": 128,
+      "stones": 126,
+      "refund": 8004,
+      "diamonds": 132000
+    },
+    {
+      "level": 129,
+      "stones": 127,
+      "refund": 8131,
+      "diamonds": 133000
+    },
+    {
+      "level": 130,
+      "stones": 128,
+      "refund": 8259,
+      "diamonds": 134000
+    },
+    {
+      "level": 131,
+      "stones": 129,
+      "refund": 8388,
+      "diamonds": 135000
+    },
+    {
+      "level": 132,
+      "stones": 130,
+      "refund": 8518,
+      "diamonds": 136000
+    },
+    {
+      "level": 133,
+      "stones": 131,
+      "refund": 8649,
+      "diamonds": 137000
+    },
+    {
+      "level": 134,
+      "stones": 132,
+      "refund": 8781,
+      "diamonds": 138000
+    },
+    {
+      "level": 135,
+      "stones": 133,
+      "refund": 8914,
+      "diamonds": 139000
+    },
+    {
+      "level": 136,
+      "stones": 134,
+      "refund": 9048,
+      "diamonds": 140000
+    },
+    {
+      "level": 137,
+      "stones": 135,
+      "refund": 9183,
+      "diamonds": 141000
+    },
+    {
+      "level": 138,
+      "stones": 136,
+      "refund": 9319,
+      "diamonds": 142000
+    },
+    {
+      "level": 139,
+      "stones": 137,
+      "refund": 9456,
+      "diamonds": 143000
+    },
+    {
+      "level": 140,
+      "stones": 138,
+      "refund": 9594,
+      "diamonds": 144000
+    },
+    {
+      "level": 141,
+      "stones": 139,
+      "refund": 9733,
+      "diamonds": 145000
+    },
+    {
+      "level": 142,
+      "stones": 140,
+      "refund": 9873,
+      "diamonds": 146000
+    },
+    {
+      "level": 143,
+      "stones": 141,
+      "refund": 10014,
+      "diamonds": 147000
+    },
+    {
+      "level": 144,
+      "stones": 142,
+      "refund": 10156,
+      "diamonds": 148000
+    },
+    {
+      "level": 145,
+      "stones": 143,
+      "refund": 10299,
+      "diamonds": 149000
+    },
+    {
+      "level": 146,
+      "stones": 144,
+      "refund": 10443,
+      "diamonds": 150000
+    },
+    {
+      "level": 147,
+      "stones": 145,
+      "refund": 10588,
+      "diamonds": 151000
+    },
+    {
+      "level": 148,
+      "stones": 146,
+      "refund": 10734,
+      "diamonds": 152000
+    },
+    {
+      "level": 149,
+      "stones": 147,
+      "refund": 10881,
+      "diamonds": 153000
+    },
+    {
+      "level": 150,
+      "stones": 148,
+      "refund": 11029,
+      "diamonds": 154000
+    },
+    {
+      "level": 151,
+      "stones": 149,
+      "refund": 11178,
+      "diamonds": 155000
+    },
+    {
+      "level": 152,
+      "stones": 150,
+      "refund": 11328,
+      "diamonds": 156000
+    },
+    {
+      "level": 153,
+      "stones": 151,
+      "refund": 11479,
+      "diamonds": 157000
+    },
+    {
+      "level": 154,
+      "stones": 152,
+      "refund": 11631,
+      "diamonds": 158000
+    },
+    {
+      "level": 155,
+      "stones": 153,
+      "refund": 11784,
+      "diamonds": 159000
+    },
+    {
+      "level": 156,
+      "stones": 154,
+      "refund": 11938,
+      "diamonds": 160000
+    },
+    {
+      "level": 157,
+      "stones": 155,
+      "refund": 12093,
+      "diamonds": 161000
+    },
+    {
+      "level": 158,
+      "stones": 156,
+      "refund": 12249,
+      "diamonds": 162000
+    },
+    {
+      "level": 159,
+      "stones": 157,
+      "refund": 12406,
+      "diamonds": 163000
+    },
+    {
+      "level": 160,
+      "stones": 158,
+      "refund": 12564,
+      "diamonds": 164000
+    },
+    {
+      "level": 161,
+      "stones": 159,
+      "refund": 12723,
+      "diamonds": 165000
+    },
+    {
+      "level": 162,
+      "stones": 160,
+      "refund": 12883,
+      "diamonds": 166000
+    },
+    {
+      "level": 163,
+      "stones": 161,
+      "refund": 13044,
+      "diamonds": 167000
+    },
+    {
+      "level": 164,
+      "stones": 162,
+      "refund": 13206,
+      "diamonds": 168000
+    },
+    {
+      "level": 165,
+      "stones": 163,
+      "refund": 13369,
+      "diamonds": 169000
+    },
+    {
+      "level": 166,
+      "stones": 164,
+      "refund": 13533,
+      "diamonds": 170000
+    },
+    {
+      "level": 167,
+      "stones": 165,
+      "refund": 13698,
+      "diamonds": 171000
+    },
+    {
+      "level": 168,
+      "stones": 166,
+      "refund": 13864,
+      "diamonds": 172000
+    },
+    {
+      "level": 169,
+      "stones": 167,
+      "refund": 14031,
+      "diamonds": 173000
+    },
+    {
+      "level": 170,
+      "stones": 168,
+      "refund": 14199,
+      "diamonds": 174000
+    },
+    {
+      "level": 171,
+      "stones": 169,
+      "refund": 14368,
+      "diamonds": 175000
+    },
+    {
+      "level": 172,
+      "stones": 170,
+      "refund": 14538,
+      "diamonds": 176000
+    },
+    {
+      "level": 173,
+      "stones": 171,
+      "refund": 14709,
+      "diamonds": 177000
+    },
+    {
+      "level": 174,
+      "stones": 172,
+      "refund": 14881,
+      "diamonds": 178000
+    },
+    {
+      "level": 175,
+      "stones": 173,
+      "refund": 15054,
+      "diamonds": 179000
+    },
+    {
+      "level": 176,
+      "stones": 174,
+      "refund": 15228,
+      "diamonds": 180000
+    },
+    {
+      "level": 177,
+      "stones": 175,
+      "refund": 15403,
+      "diamonds": 181000
+    },
+    {
+      "level": 178,
+      "stones": 176,
+      "refund": 15579,
+      "diamonds": 182000
+    },
+    {
+      "level": 179,
+      "stones": 177,
+      "refund": 15756,
+      "diamonds": 183000
+    },
+    {
+      "level": 180,
+      "stones": 178,
+      "refund": 15934,
+      "diamonds": 184000
+    }
+  ],
+  "stats": [
+    {
+      "name": "Final ATK",
+      "values": [
+        "0",
+        "2",
+        "4",
+        "12",
+        "60",
+        "240",
+        "1200",
+        "4800",
+        "24000",
+        "96000",
+        "480000",
+        "1920000",
+        "9600000",
+        "28800000",
+        "144000000",
+        "432000000",
+        "2160000000",
+        "6480000000",
+        "32400000000",
+        "97200000000",
+        "486000000000",
+        "1458000000000",
+        "7290000000000",
+        "21870000000000",
+        "43740000000000",
+        "218700000000000",
+        "656100000000000",
+        "3.2805E+15",
+        "9.8415E+15",
+        "4.92075E+16",
+        "1.476225E+17"
+      ]
+    },
+    {
+      "name": "Normal ATK",
+      "values": [
+        "0",
+        "3",
+        "6",
+        "24",
+        "600",
+        "30000",
+        "300000",
+        "1500000",
+        "15000000",
+        "75000000",
+        "750000000",
+        "3750000000",
+        "37500000000",
+        "187500000000",
+        "1875000000000",
+        "9375000000000",
+        "93750000000000",
+        "468750000000000",
+        "4.6875E+15",
+        "2.34375E+16",
+        "2.34375E+17",
+        "1.171875E+18",
+        "1.171875E+19",
+        "5.859375E+19",
+        "5.859375E+20",
+        "2.9296875E+21",
+        "2.9296875E+22",
+        "1.46484375E+23",
+        "1.46484375E+24",
+        "7.3242187499999992E+24",
+        "3.6621093749999995E+25"
+      ]
+    },
+    {
+      "name": "Skill ATK",
+      "values": [
+        "0",
+        "20",
+        "80",
+        "400",
+        "800",
+        "2400",
+        "9600",
+        "28800",
+        "115200",
+        "345600",
+        "1382400",
+        "4147200",
+        "16588800",
+        "49766400",
+        "199065600",
+        "597196800",
+        "2388787200",
+        "7166361600",
+        "28665446400",
+        "85996339200",
+        "343985356800",
+        "1031956070400",
+        "4127824281600",
+        "12383472844800",
+        "49533891379200",
+        "148601674137600",
+        "594406696550400",
+        "1.7832200896512E+15",
+        "7.1328803586048E+15",
+        "2.13986410758144E+16",
+        "1.06993205379072E+17"
+      ]
+    },
+    {
+      "name": "Merc ATK",
+      "values": [
+        "0",
+        "2",
+        "60",
+        "1200",
+        "36000",
+        "1800000",
+        "45000000",
+        "2250000000",
+        "56250000000",
+        "2812500000000",
+        "14062500000000",
+        "70312500000000",
+        "351562500000000",
+        "1.7578125E+15",
+        "8.7890625E+15",
+        "4.39453125E+16",
+        "2.197265625E+17",
+        "1.0986328125E+18",
+        "5.4931640625E+18",
+        "2.74658203125E+19",
+        "1.3732910156249999E+20",
+        "6.8664550781249991E+20",
+        "3.4332275390624993E+21",
+        "1.7166137695312496E+22",
+        "8.5830688476562478E+22",
+        "4.2915344238281239E+23",
+        "2.1457672119140619E+24",
+        "1.0728836059570309E+25",
+        "5.3644180297851549E+25",
+        "2.6822090148925775E+26",
+        "1.3411045074462888E+27"
+      ]
+    },
+    {
+      "name": "Ally ATK",
+      "values": [
+        "0",
+        "30",
+        "150",
+        "750",
+        "2250",
+        "11250",
+        "33750",
+        "168750",
+        "506250",
+        "2531250",
+        "7593750",
+        "37968750",
+        "113906250",
+        "569531250",
+        "1708593750",
+        "8542968750",
+        "25628906250",
+        "128144531250",
+        "384433593750",
+        "1922167968750",
+        "5766503906250",
+        "28832519531250",
+        "86497558593750",
+        "432487792968750",
+        "1.29746337890625E+15",
+        "6.48731689453125E+15",
+        "19461950683593752",
+        "97309753417968768",
+        "2.919292602539063E+17",
+        "1.4596463012695316E+18",
+        "4.3789389038085949E+18"
+      ]
+    },
+    {
+      "name": "Boss DMG",
+      "values": [
+        "0",
+        "2",
+        "4",
+        "8",
+        "12",
+        "18",
+        "36",
+        "54",
+        "81",
+        "162",
+        "243",
+        "364",
+        "728",
+        "1092",
+        "1638",
+        "3276",
+        "4914",
+        "7371",
+        "14742",
+        "22113",
+        "33169",
+        "66338",
+        "99507",
+        "149260",
+        "298520",
+        "447780",
+        "671670",
+        "1343340",
+        "2015010",
+        "3022515",
+        "6045030"
+      ]
+    }
+  ]
+}

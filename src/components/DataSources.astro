@@ -1,0 +1,53 @@
+---
+interface Props {
+    sources: string[];
+    method: string;
+    limitations: string;
+}
+const { sources, method, limitations } = Astro.props;
+const sourceDescriptions: Record<string, string> = {
+    "TB_Job": "Sister definitions and regular or premium categories.",
+    "TB_FusionSkillLevel": "Fusion skill copy requirements.",
+    "TB_SkillLevel": "Normal skill copy requirements.",
+    "TB_SkillEnhance": "Enhancement multipliers, requirements and material costs.",
+    "TB_SkillAdditive": "Skill element and additional skill properties.",
+    "TB_Skill": "Skill categories, IDs and enhancement groups.",
+    "TB_UserLevelExp": "Player levels and cumulative XP requirements.",
+    "TB_EquipSell": "Coins and XP received from selling equipment of each rarity.",
+    "TB_EquipLotRate": "Equipment rarity drop rates at each summon level.",
+    "TB_SwordMasterSkillLevel": "Twin Blade Assault damage and upgrade costs per level.",
+    "TB_OpenCondition": "Unlock requirements, including Twin Blade Assault Master level gates.",
+    "TB_SwordMaster": "Master progression missions and their requirements.",
+    "TB_Item": "Item and currency IDs, names and types.",
+    "TB_AwakeCost": "Awakening stone costs, reset refunds and diamond costs.",
+    "TB_AwakeStat": "Awakening ability definitions and stat types.",
+    "TB_AwakeStatValue": "Stat values at each individual awakening level.",
+    "TB_Localize": "In-game names, descriptions and translated text.",
+    "TB_DungeonGate": "Trial Gate stages, boss HP, defence and promotion stat bonuses.",
+    "TB_TotemSlotEnhanceStat": "Totem slot stat bonuses and damage amplification per enhancement level."
+};
+---
+<details class="mt-8 rounded-lg border border-border bg-surface text-sm text-muted group">
+    <summary class="cursor-pointer px-4 py-3 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-lg">
+        Data Sources &amp; Methodology
+    </summary>
+    <div class="border-t border-border px-4 py-4 space-y-3">
+        <p class="text-xs">Game version 1.7.3 · Extracted December 10, 2026</p>
+        <div>
+            <h2 class="font-semibold text-accent mb-1">Source tables</h2>
+            <dl class="divide-y divide-border">
+                {sources.map(source => (
+                    <div class="grid gap-1 py-2 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:gap-4">
+                        <dt class="min-w-0 break-words text-accent"><code class="text-xs">{source}</code></dt>
+                        {sourceDescriptions[source] && (
+                            <dd class="min-w-0 break-words text-muted leading-relaxed">{sourceDescriptions[source]}</dd>
+                        )}
+                    </div>
+                ))}
+            </dl>
+        </div>
+        <div><h2 class="font-semibold text-accent mb-1">Methodology</h2><p>{method}</p></div>
+        <div><h2 class="font-semibold text-accent mb-1">Assumptions &amp; limitations</h2><p>{limitations}</p></div>
+        <p class="text-xs">Unofficial community resource. Values may change with game updates. Corrections are welcome.</p>
+    </div>
+</details>

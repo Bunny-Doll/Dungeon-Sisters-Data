@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import progression from '../../data/master-levels.json';
+import data from '../../data/sword-mastery.json';
+import { formatNumber } from '../../utils/formatNumber';
+const fmt = (n: number) => n.toLocaleString('en-US');
+const damage = (v: string) => formatNumber(v) + '%';
+const milestones = data.filter((r,i) => i > 0 && Number(r.damage) / Number(data[i-1].damage) >= 1.9);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title="Twin Blade Assault Data"><header class="mb-6"><h1 class="text-2xl md:text-4xl font-bold mb-3">Twin Blade Assault Data</h1><p class="text-muted mb-3">Complete Master and skill upgrade progression.</p><a class="text-accent hover:underline font-semibold" href={`${base}/calculators/sword-mastery/`}>Open Twin Blade Assault Calculator →</a></header>    <section class="bg-surface border border-border rounded-xl p-5 md:p-6">
+        <h2 class="text-xl font-semibold mb-2">Full Upgrade Progression</h2>
+        <p class="text-sm text-muted mb-4">One row per planned Master Level. TBA upgrades are distributed across Master Levels for planning; the Minimum Master column shows the actual unlock requirement. Total Sword Lv. Required is the highest combined Spirit Sword level mission completed before reaching the planned Master Level. Other Master missions still apply. Blank upgrade rows represent Master progression only.</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Upgrade</th><th class="text-right px-3">Planned Master</th><th class="text-right px-3">Total Sword Lv. Required</th><th class="text-right px-3">Minimum Master</th><th class="text-right px-3">Diamonds</th><th class="text-right px-3">Jewels</th><th class="text-right px-3">Damage</th><th class="text-right">Increase</th></tr></thead><tbody>
+            {progression.map(p => {
+                const r = p.skillLevel === null ? undefined : data[p.skillLevel - 1];
+                const prev = r && r.level > 1 ? data[r.level - 2] : undefined;
+                const major = r && prev && Number(r.damage) / Number(prev.damage) >= 1.9;
+                return <tr class={`border-b border-border last:border-0 ${major ? 'bg-green-400/5' : !r ? 'text-muted' : ''}`}>
+                    <td class="py-3 pr-4">{r ? prev ? `${prev.level} → ${r.level}` : 'Level 1 (base)' : '—'}</td>
+                    <td class="text-right px-3">{p.master}</td>
+                    <td class="text-right px-3">{fmt(p.totalSwordLevel)}</td>
+                    <td class="text-right px-3">{r?.requiredMaster ?? '—'}</td>
+                    <td class="text-right px-3 text-purple-400">{prev && r?.costItemId === 102 ? fmt(r.costItemCount) : '—'}</td>
+                    <td class="text-right px-3 text-yellow-400">{prev && r?.costItemId === 132 ? fmt(r.costItemCount) : '—'}</td>
+                    <td class="text-right px-3" title={r ? `${r.damage}%` : undefined}>{r ? damage(r.damage) : '—'}</td>
+                    <td class="text-right text-green-400">{r && prev ? `+${((Number(r.damage)/Number(prev.damage)-1)*100).toFixed(1)}%` : '—'}</td>
+                </tr>;
+            })}
+        </tbody></table></div>
+    </section>
+    <p class="text-xs text-muted mt-6">Data sources: TB_SwordMasterSkillLevel · TB_OpenCondition · TB_SwordMaster · TB_Item · Game version 1.7.3. Damage uses in-game compact notation; suffix multipliers from Y onwards are inferred.</p>
+</Layout>

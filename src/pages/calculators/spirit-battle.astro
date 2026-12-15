@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import skills from '../../data/combat-skills.json';
+const elements = [['Earth','Nature'],['Ice','Ice'],['Thunder','Thunder'],['Acid','Acid'],['Dark','Dark'],['Light','Light'],['Physics','Physical']];
+const fields = [['seconds','Battle duration (seconds)',60,1,3600,1],['weakness','Weakness preference tolerance (%)',10,0,50,1],['normalLevel','Normal skill level',20,1,200,1],['normalEnh','Normal enhancement',3,0,15,1],['fusionLevel','Fusion skill level',2,1,200,1],['fusionEnh','Fusion enhancement',3,0,15,1],['attacks','Normal attacks / second',3,0,100,0.1],['targets','Average targets per skill',1,1,40,1]];
+const baseline = ['FrostSphere','ThrowPotionEarth','ThrowPotionBlue','AcidBite','FrostBurn','FusionThunderAcid','FusionAcidDark'];
+---
+<Layout title="Spirit Battle Optimizer">
+  <header class="mb-6"><p class="text-accent text-xs uppercase tracking-widest mb-2">Experimental</p><h1 class="text-2xl md:text-4xl font-bold mb-3">Spirit Battle Optimizer</h1><p class="text-muted">Compare theoretical skill combinations using extracted game data. Scores are estimates, not predicted monster kills.</p></header>
+  <form id="spirit-form" class="space-y-5">
+    <section class="bg-surface border border-border rounded-xl p-4 md:p-6">
+      <h2 class="text-xl font-semibold mb-4">Weekly weaknesses</h2><div class="flex flex-wrap gap-3">{elements.map(([value,label])=><label class="flex items-center gap-2 border border-border rounded-lg px-3 py-2"><input type="checkbox" name="element" value={value} checked={value==='Earth'} />{label}</label>)}</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">{fields.map(([id,label,value,min,max,step])=><label class="text-sm text-muted">{label}<input class="block w-full mt-1 bg-background border border-border rounded-lg p-2 text-white" name={String(id)} type="number" value={value} min={min} max={max} step={step} required /></label>)}</div>
+      <p class="text-xs text-muted mt-3">Elemental resistance is unverified. Weakness selection does not modify damage; it prefers aligned builds within the tolerance of the best worst-case relative score. Benchmark levels apply to all candidates. Enhancements are capped at each skill's available enhancement for its level; this is not an equal-cost comparison.</p>
+    </section>
+    <section class="bg-surface border border-border rounded-xl p-4 md:p-6">
+      <h2 class="text-xl font-semibold mb-2">Current build</h2>
+      <p class="text-sm text-muted mb-4">Choose None for unused slots. Recommendations use the same number of equipped normal and fusion skills.</p>
+      {['Normal','Fusion'].map((category)=><div class="mb-4 last:mb-0">
+        <h3 class="font-semibold text-accent mb-3">{category} Skills</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">{baseline.map((key,i)=>({key,i})).filter(({i})=>category===(i<5?'Normal':'Fusion')).map(({key,i})=><label class="text-sm text-muted">{category} skill {i<5?i+1:i-4}<select name={`slot${i}`} class="block w-full mt-1 bg-background border border-border rounded-lg p-2 text-white"><option value="">None</option>{skills.filter(s=>s.category===category).sort((a,b)=>a.name.trim().localeCompare(b.name.trim())).map(s=><option value={s.id} selected={s.key===key}>{s.name.trim()}</option>)}</select></label>)}</div>
+      </div>)}
+    </section>
+    <details class="bg-surface border border-border rounded-xl p-4 md:p-6"><summary class="cursor-pointer font-semibold">Advanced assumptions</summary><div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-4">{[['acid','Acid applications / second',0],['combo','Combo chance (%)',0],['freeze','Freeze affected fraction (0–1)',0],['conduction','Extra conduction targets',0],['impact','Impact uptime (0–1)',0],['tbaLevel','TBA level (0 disables)',0],['tbaRate','TBA activations / second',0],['crit','Critical rate (%)',0],['crystalHits','Crystal hits / cast (0 disables)',0],['crystalLevel','Crystal level',1],['crystalEnh','Crystal enhancement',0]].map(([id,label,value])=><label class="text-sm text-muted">{label}<input name={String(id)} type="number" min="0" step="any" value={value} required class="block w-full mt-1 bg-background border border-border rounded-lg p-2 text-white" /></label>)}</div><div class="flex flex-wrap gap-4 mt-4 text-sm"><label><input type="checkbox" name="impactTba"/> Assume Impact affects TBA</label><label><input type="checkbox" name="dual"/> Count full fusion damage as aligned if either element matches (split unknown)</label><label><input type="checkbox" name="robust" checked/> Test multiple scenarios</label></div><label class="block mt-3 text-sm">TBA element <select name="tbaElement" class="bg-background border border-border rounded p-2">{elements.map(([v,l])=><option value={v}>{l}</option>)}</select></label><p class="text-xs text-muted mt-3">Crystal is the only modeled main sister. Mercenaries use level 1 +0; eligibility restrictions are not verified. Unknown hit counts default to one.</p></details>
+    <button id="run" type="submit" class="bg-accent text-background font-semibold rounded-lg px-5 py-3 w-full sm:w-auto">Find recommended builds</button><p id="status" role="status" class="text-sm text-muted" aria-live="polite"></p>
+  </form>
+  <section id="results" class="mt-6 space-y-4" aria-live="polite"></section>
+</Layout>
+<script>
+import skills from '../../data/combat-skills.json';
+import support from '../../data/combat-support.json';
+import { robustOptimize } from '../../utils/combat/robustness';
+import { scoreCombat, type SupportScenario } from '../../utils/combat/combat-support';
+import type { Entry } from '../../utils/combat/skill-effects';
+const form=document.querySelector<HTMLFormElement>('#spirit-form')!;
+const button=document.querySelector<HTMLButtonElement>('#run')!;
+const status=document.querySelector<HTMLElement>('#status')!;
+const results=document.querySelector<HTMLElement>('#results')!;
+const fmt=(n:number)=>n.toExponential(3);
+const add=(parent:HTMLElement,tag:string,text:string,cls='')=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;};
+form.addEventListener('submit',async ev=>{
+ ev.preventDefault();button.disabled=true;status.textContent='Searching combinations…';results.replaceChildren();
+ await new Promise(resolve=>setTimeout(resolve,30));
+ try {
+ const f=new FormData(form), n=(k:string)=>Number(f.get(k));
+ const entry=(skill:Entry['skill'],level:number,enh:number):Entry=>({skill,level,enhancement:Math.max(0,...skill.enhancements.filter(e=>e.level<=enh&&e.requiredLevel<=level).map(e=>e.level))});
+ const pool=skills.filter(s=>s.category!=='Mercenary').map(s=>entry(s,s.category==='Normal'?n('normalLevel'):n('fusionLevel'),s.category==='Normal'?n('normalEnh'):n('fusionEnh')));
+ const baseline=Array.from({length:7},(_,i)=>f.get(`slot${i}`)).filter(v=>v!==null&&v!=='').map(v=>pool.find(e=>e.skill.id===Number(v))!);
+ const mercs=skills.filter(s=>s.category==='Mercenary').map(s=>({entry:entry(s,1,0),targets:n('targets')}));
+ const scenario:SupportScenario={seconds:n('seconds'),weaknesses:f.getAll('element').map(String),weaknessTolerance:n('weakness'),normalAttacksPerSecond:n('attacks'),acidApplicationsPerSecond:n('acid'),comboChancePercent:n('combo'),freezeHitFraction:n('freeze'),conductionExtraTargets:n('conduction'),impactUptime:n('impact'),dualElementMode:f.has('dual')?'either':'primary',overrides:Object.fromEntries(pool.map(e=>[e.skill.id,{targets:n('targets')}]))};
+ if(n('tbaLevel'))scenario.tba={level:n('tbaLevel'),activationsPerSecond:n('tbaRate'),critRatePercent:n('crit'),element:String(f.get('tbaElement')),impactApplies:f.has('impactTba')};
+ if(n('crystalHits'))scenario.crystal={level:n('crystalLevel'),enhancement:n('crystalEnh'),hitsPerCast:n('crystalHits'),targets:n('targets')};
+ const scenarios=[{name:'Selected settings',scenario}];
+ if(f.has('robust')){scenarios.push({name:'More targets',scenario:{...scenario,overrides:Object.fromEntries(pool.map(e=>[e.skill.id,{targets:Math.min(40,n('targets')*3)}]))}});}
+ const r=robustOptimize(pool,mercs,scenarios,support,{baseline,starts:5,rounds:5,shortlist:12,limit:5});
+ add(results,'h2','Recommended builds','text-xl font-bold');
+ status.textContent=`${r.searched.toLocaleString()} skill evaluations; ${r.evaluated.toLocaleString()} shortlisted skill/mercenary combinations tested.`;
+ r.builds.forEach((b,i)=>{const card=add(results,'article','','bg-surface border border-border rounded-xl p-4 md:p-6');add(card,'h3',`Build ${i+1} · ${(b.worst*100).toFixed(1)}% worst-case relative score`,'font-bold text-accent mb-3');const current=scoreCombat(baseline,{...scenario,mercenaries:b.mercenaries},support);const proposed=scoreCombat(b.entries,{...scenario,mercenaries:b.mercenaries},support);add(card,'p',`Weakness-aligned damage: ${(proposed.alignedShare*100).toFixed(1)}% · Selected scenario: ${fmt(proposed.score)} · Current build: ${fmt(current.score)} · ${current.score>0?(proposed.score/current.score).toFixed(2)+'×':'N/A'}`,'text-sm mb-3');add(card,'p','Normal skills','text-muted text-xs uppercase');if(!b.entries.some(e=>e.skill.category==='Normal'))add(card,'p','None');b.entries.filter(e=>e.skill.category==='Normal').forEach(e=>add(card,'p',`${e.skill.name.trim()} — Lv. ${e.level} +${e.enhancement}`));add(card,'p','Fusion skills','text-muted text-xs uppercase mt-3');if(!b.entries.some(e=>e.skill.category==='Fusion'))add(card,'p','None');b.entries.filter(e=>e.skill.category==='Fusion').forEach(e=>add(card,'p',`${e.skill.name.trim()} — Lv. ${e.level} +${e.enhancement}`));add(card,'p','Mercenaries','text-muted text-xs uppercase mt-3');add(card,'p',b.mercenaries.map(m=>m.entry.skill.name).join(' / '));add(card,'p',scenarios.map((s,j)=>`${s.name}: ${(b.ratios[j]*100).toFixed(1)}%`).join(' · '),'text-xs text-muted mt-3');});
+ add(results,'p','Scores are theoretical coefficients. Comparison uses the same mercenary pair for both builds. Relative scenario scores are measured against the best shortlisted result, not a global optimum.','text-sm text-muted');
+ }catch(e){status.textContent=e instanceof Error?e.message:String(e);}finally{button.disabled=false;}
+});
+</script>

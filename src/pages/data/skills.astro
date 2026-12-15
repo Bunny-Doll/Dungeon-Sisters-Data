@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DataSources from '../../components/DataSources.astro';
+import data from '../../data/skill-enhancements.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const categories = [['normal','Normal Skills'],['sister','Sister Skills'],['fusion','Fusion Skills']];
+---
+<Layout title="Skill Enhancement Database">
+<header class="mb-6"><h1 class="text-2xl md:text-4xl font-bold mb-2">Skill Enhancement Database</h1><p class="text-muted">Browse all 67 skills and their enhancement multipliers and material costs.</p></header>
+<section id="skill-browser" class="rounded-xl border border-border bg-surface p-3 md:p-5 space-y-4" data-base={base}>
+<div class="grid grid-cols-3 gap-2" aria-label="Skill categories">{categories.map(([id,label])=><button type="button" data-category={id} aria-pressed={id==='normal'?'true':'false'} class="category-button rounded-lg border border-border p-2 text-sm cursor-pointer">{label}</button>)}</div>
+<div class="flex flex-wrap gap-2"><input id="skill-search" type="search" placeholder="Search skills..." aria-label="Search skills" class="min-w-0 flex-1 rounded-lg border border-border bg-background p-2"/><select id="skill-element" aria-label="Filter by element" class="rounded-lg border border-border bg-background p-2"><option value="">All elements</option>{['Physics','Thunder','Ice','Earth','Light','Dark','Acid'].map(e=><option value={e}>{e==='Physics'?'Physical':e}</option>)}</select></div>
+<div id="skill-grid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2 max-h-[28rem] overflow-y-auto p-1">{data.skills.map(s=><button type="button" data-skill={s.id} data-kind={s.category} data-element={s.additive.elementType} data-name={s.name.toLowerCase()} hidden={s.category!=='normal'} aria-pressed="false" class="skill-button rounded-lg border border-border bg-background p-2 cursor-pointer text-center"><img src={`${base}/${s.icon}`} alt="" width="64" height="64" loading="lazy" class="mx-auto w-14 h-14 object-contain"/><span class="block text-xs mt-1 break-words">{s.name}</span></button>)}</div><p id="skill-empty" hidden class="text-muted text-sm">No matching skills.</p>
+</section>
+<section class="mt-6 rounded-xl border border-border bg-surface p-3 md:p-5 space-y-4">
+<div class="flex items-center gap-3"><img id="selected-icon" alt="" width="64" height="64" class="w-16 h-16 object-contain"/><div><h2 id="selected-name" class="text-xl font-bold"></h2><p id="selected-meta" class="text-muted text-sm"></p></div></div>
+<p id="sister-note" hidden class="text-sm text-muted">At +3, Sister Skill cast animation is reduced by 2 times (shown in game).</p>
+<div class="overflow-x-auto"><table class="w-full text-sm text-left whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="p-2">Enhancement</th><th class="p-2">Total multiplier</th><th class="p-2">Upgrade multiplier</th><th class="p-2">Material costs</th></tr></thead><tbody id="enhancement-rows"></tbody></table></div>
+<div class="border-t border-border pt-4"><h3 class="font-semibold mb-3">Total material costs</h3><div class="flex flex-wrap items-center gap-3 text-sm"><label>Current + <select id="enhance-from" class="bg-background border border-border rounded p-2"></select></label><label>Target + <select id="enhance-to" class="bg-background border border-border rounded p-2"></select></label></div><div id="material-totals" class="flex flex-wrap gap-3 mt-4" aria-live="polite"></div></div>
+</section>
+<details id="copy-section" class="mt-6 rounded-lg border border-border bg-surface"><summary class="cursor-pointer p-4 text-sm">Skill level requirements (copies)</summary><div class="p-4 overflow-x-auto max-h-96"><p class="text-muted text-xs mb-3">Copies needed for each upgrade, excluding the initial unlock.</p><table class="w-full text-sm text-left"><thead><tr><th class="p-2">Upgrade</th><th class="p-2">Copies needed</th><th class="p-2">Total since Lv.1</th></tr></thead><tbody id="copy-rows"></tbody></table></div></details>
+<DataSources sources={['TB_Skill','TB_SkillAdditive','TB_SkillEnhance','TB_SkillLevel','TB_FusionSkillLevel','TB_Job','TB_Item','TB_Localize']} method="Enhancement multipliers and material costs are taken directly from the enhancement group for each skill. Upgrade multipliers divide the target multiplier by the previous multiplier. Totals sum the selected upgrade rows. Normal copy costs use needExp; Fusion copy costs use goalExp." limitations="Level requirements for enhancement are present in the data but are not shown because enforcement is unconfirmed. Fusion copy costs were checked at levels 2 and 3; later levels have not been independently checked. No character-level damage or skill effect calculations are included." />
+</Layout>
+<style>
+.category-button[aria-pressed=true],.skill-button[aria-pressed=true]{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
+[hidden]{display:none!important}
+</style>
+<script>
+import data from '../../data/skill-enhancements.json';
+import {formatNumber} from '../../utils/formatNumber';
+const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
+const base=get('skill-browser').dataset.base ?? '';
+const skills=data.skills;
+const groups=data.enhancements as Record<string,typeof data.enhancements['1']>;
+const materials=data.materials as Record<string,typeof data.materials['142']>;
+let category='normal', selected=skills[0];
+const from=get<HTMLSelectElement>('enhance-from'),to=get<HTMLSelectElement>('enhance-to'),search=get<HTMLInputElement>('skill-search'),element=get<HTMLSelectElement>('skill-element');
+const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-skill]'));
+const fmt=(n:number)=>n.toLocaleString('en-US');
+function costs(r:typeof data.enhancements['1'][number]){return [[r.costItemId1,+r.costItemCount1],[r.costItemId2,+r.costItemCount2],[r.costItemId3,+r.costItemCount3]] as [string,number][];}
+function material(id:string,n:number){const m=materials[id];const span=document.createElement('span');span.className='inline-flex items-center gap-1 mr-3';if(m){const img=document.createElement('img');img.src=`${base}/${m.image}`;img.alt=m.englishName;img.title=m.englishName;img.className='w-7 h-7 object-contain';span.append(img);}span.append(document.createTextNode(fmt(n)));span.title=m?.englishName??id;return span;}
+function cell(tr:HTMLTableRowElement,text:string){const td=tr.insertCell();td.className='p-2';td.textContent=text;return td;}
+function totals(){const sums:Record<string,number>={};for(const r of groups[selected.enhancementGroup])if(+r.level>+from.value&&+r.level<=+to.value)for(const [id,n] of costs(r))if(n>0)sums[id]=(sums[id]??0)+n;const el=get('material-totals');el.replaceChildren();for(const [id,n] of Object.entries(sums))el.append(material(id,n));if(!Object.keys(sums).length)el.textContent='No materials required.';}
+function selectSkill(s:typeof selected){selected=s;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.skill===s.id));get<HTMLImageElement>('selected-icon').src=`${base}/${s.icon}`;get('selected-name').textContent=s.name;get('selected-meta').textContent=s.category==='sister'?(s.job?.category==='Special'?'Premium Sister Skill':'Regular Sister Skill'):s.category==='fusion'?'Fusion Skill':`${s.additive.elementType==='Physics'?'Physical':s.additive.elementType} · Grade ${s.skill.grade}`;get('sister-note').hidden=s.category!=='sister';const body=get<HTMLTableSectionElement>('enhancement-rows');body.replaceChildren();let prev=1;const rows=groups[s.enhancementGroup];for(const r of rows){const tr=body.insertRow();tr.className='border-b border-border';cell(tr,`+${+r.level-1} → +${r.level}`);cell(tr,'×'+formatNumber(r.value));cell(tr,'×'+formatNumber(+r.value/prev));prev=+r.value;const td=cell(tr,'');for(const [id,n] of costs(r))if(n>0)td.append(material(id,n));}for(const el of [from,to]){el.replaceChildren();for(let i=0;i<=rows.length;i++)el.add(new Option(String(i),String(i)));}to.value=String(rows.length);totals();get('copy-section').hidden=s.category==='sister';const copies=get<HTMLTableSectionElement>('copy-rows');copies.replaceChildren();if(s.category!=='sister'){let total=0;for(const r of data.levelTables[s.category==='fusion'?'TB_FusionSkillLevel':'TB_SkillLevel']){if(+r.level<2)continue;const n=+(s.category==='fusion'?r.goalExp:r.needExp);total+=n;const tr=copies.insertRow();tr.className='border-b border-border';cell(tr,`${+r.level-1} → ${r.level}`);cell(tr,fmt(n));cell(tr,fmt(total));}}}
+function filter(){let count=0;for(const b of buttons){b.hidden=b.dataset.kind!==category||!(b.dataset.name??'').includes(search.value.trim().toLowerCase())||(category==='normal'&&!!element.value&&b.dataset.element!==element.value);if(!b.hidden)count++;}get('skill-empty').hidden=count>0;}
+for(const b of document.querySelectorAll<HTMLButtonElement>('[data-category]'))b.addEventListener('click',()=>{category=b.dataset.category!;for(const other of document.querySelectorAll('[data-category]'))other.setAttribute('aria-pressed',String(other===b));search.value='';element.value='';element.hidden=category!=='normal';filter();const s=skills.find(s=>s.category===category);if(s)selectSkill(s);});
+for(const b of buttons)b.addEventListener('click',()=>{const s=skills.find(s=>s.id===b.dataset.skill);if(s)selectSkill(s);});search.addEventListener('input',filter);element.addEventListener('change',filter);from.addEventListener('change',()=>{if(+from.value>+to.value)to.value=from.value;totals();});to.addEventListener('change',()=>{if(+to.value<+from.value)from.value=to.value;totals();});selectSkill(selected);filter();
+</script>

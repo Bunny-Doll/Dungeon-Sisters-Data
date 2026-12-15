@@ -1,0 +1,25 @@
+---
+interface Props {
+    sources: string[];
+    method: string;
+    limitations: string;
+}
+const { sources, method, limitations } = Astro.props;
+---
+<details class="mt-8 rounded-lg border border-border bg-surface text-sm text-muted group">
+    <summary class="cursor-pointer px-4 py-3 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-lg">
+        Data Sources &amp; Methodology
+    </summary>
+    <div class="border-t border-border px-4 py-4 space-y-3">
+        <p class="text-xs">Game version 1.7.3 · Extracted December 10, 2026</p>
+        <div>
+            <h2 class="font-semibold text-accent mb-1">Source tables</h2>
+            <ul class="list-disc pl-5 space-y-1 break-words">
+                {sources.map(source => <li><code>{source}</code></li>)}
+            </ul>
+        </div>
+        <div><h2 class="font-semibold text-accent mb-1">Methodology</h2><p>{method}</p></div>
+        <div><h2 class="font-semibold text-accent mb-1">Assumptions &amp; limitations</h2><p>{limitations}</p></div>
+        <p class="text-xs">Unofficial community resource. Values may change with game updates. Corrections are welcome.</p>
+    </div>
+</details>

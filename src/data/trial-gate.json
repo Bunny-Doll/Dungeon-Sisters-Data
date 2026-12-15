@@ -1,0 +1,314 @@
+[
+  {
+    "level": 1,
+    "title": "Low Soldier",
+    "hp": "3000000",
+    "bonus": 250
+  },
+  {
+    "level": 2,
+    "title": "Mid Soldier",
+    "hp": "20000000",
+    "bonus": 500
+  },
+  {
+    "level": 3,
+    "title": "High Soldier",
+    "hp": "90000000",
+    "bonus": 1000
+  },
+  {
+    "level": 4,
+    "title": "Common Knight",
+    "hp": "270000000",
+    "bonus": 2000
+  },
+  {
+    "level": 5,
+    "title": "High Knight",
+    "hp": "810000000",
+    "bonus": 4000
+  },
+  {
+    "level": 6,
+    "title": "Top Knight",
+    "hp": "2430000000",
+    "bonus": 6000
+  },
+  {
+    "level": 7,
+    "title": "Common Aura Knight",
+    "hp": "7290000000",
+    "bonus": 8000
+  },
+  {
+    "level": 8,
+    "title": "Mid Aura Knight",
+    "hp": "21870000000",
+    "bonus": 10000
+  },
+  {
+    "level": 9,
+    "title": "High Aura Knight",
+    "hp": "65610000000",
+    "bonus": 12000
+  },
+  {
+    "level": 10,
+    "title": "Common Sword Knight",
+    "hp": "196830000000",
+    "bonus": 14000
+  },
+  {
+    "level": 11,
+    "title": "Mid Sword Knight",
+    "hp": "1180980000000",
+    "bonus": 19000
+  },
+  {
+    "level": 12,
+    "title": "High Sword Knight",
+    "hp": "7085880000000",
+    "bonus": 24000
+  },
+  {
+    "level": 13,
+    "title": "Common Expert",
+    "hp": "42515280000000",
+    "bonus": 29000
+  },
+  {
+    "level": 14,
+    "title": "Mid Expert",
+    "hp": "255091680000000",
+    "bonus": 34000
+  },
+  {
+    "level": 15,
+    "title": "High Expert",
+    "hp": "1.53055008E+15",
+    "bonus": 39000
+  },
+  {
+    "level": 16,
+    "title": "Top Expert",
+    "hp": "9.18330048E+15",
+    "bonus": 49000
+  },
+  {
+    "level": 17,
+    "title": "Sword Master",
+    "hp": "5.509980288E+16",
+    "bonus": 59000
+  },
+  {
+    "level": 18,
+    "title": "Grand Master",
+    "hp": "3.3059881728E+17",
+    "bonus": 69000
+  },
+  {
+    "level": 19,
+    "title": "Dragon Master",
+    "hp": "1.98359290368E+18",
+    "bonus": 79000
+  },
+  {
+    "level": 20,
+    "title": "National Guardian",
+    "hp": "1.190155742208E+19",
+    "bonus": 89000
+  },
+  {
+    "level": 21,
+    "title": "Continental Guardian",
+    "hp": "7.140934453248E+19",
+    "bonus": 104000
+  },
+  {
+    "level": 22,
+    "title": "Celestial Guardian",
+    "hp": "4.2845606719488E+20",
+    "bonus": 119000
+  },
+  {
+    "level": 23,
+    "title": "Hero of Infinity",
+    "hp": "2.57073640316928E+21",
+    "bonus": 134000
+  },
+  {
+    "level": 24,
+    "title": "King of Chaos",
+    "hp": "1.542441841901568E+22",
+    "bonus": 149000
+  },
+  {
+    "level": 25,
+    "title": "Absolute Lord",
+    "hp": "9.2546510514094076E+22",
+    "bonus": 164000
+  },
+  {
+    "level": 26,
+    "title": "Mythic Being",
+    "hp": "5.5527906308456442E+23",
+    "bonus": 179000
+  },
+  {
+    "level": 27,
+    "title": "Master of Time",
+    "hp": "3.3316743785073865E+24",
+    "bonus": 194000
+  },
+  {
+    "level": 28,
+    "title": "Dimension Breaker",
+    "hp": "2.9985069406566479E+25",
+    "bonus": 209000
+  },
+  {
+    "level": 29,
+    "title": "Defier of Fate",
+    "hp": "7.49626735164162E+26",
+    "bonus": 224000
+  },
+  {
+    "level": 30,
+    "title": "Transcender of Time",
+    "hp": "1.874066837910405E+28",
+    "bonus": 239000
+  },
+  {
+    "level": 31,
+    "title": "Master of Space",
+    "hp": "4.6851670947760125E+29",
+    "bonus": 254000
+  },
+  {
+    "level": 32,
+    "title": "Judgment of Ruin",
+    "hp": "1.1712917736940031E+31",
+    "bonus": 269000
+  },
+  {
+    "level": 33,
+    "title": "Agent of the Gods",
+    "hp": "2.9282294342350077E+32",
+    "bonus": 284000
+  },
+  {
+    "level": 34,
+    "title": "Architect of the World",
+    "hp": "7.32057358558752E+33",
+    "bonus": 299000
+  },
+  {
+    "level": 35,
+    "title": "Avatar of All Things",
+    "hp": "1.8301433963968798E+35",
+    "bonus": 314000
+  },
+  {
+    "level": 36,
+    "title": "Creator of Infinity",
+    "hp": "4.5753584909921996E+36",
+    "bonus": 329000
+  },
+  {
+    "level": 37,
+    "title": "Primordial Being",
+    "hp": "4.5753584909921993E+38",
+    "bonus": 344000
+  },
+  {
+    "level": 38,
+    "title": "Sovereign of the Void",
+    "hp": "2.2876792454960998E+41",
+    "bonus": 359000
+  },
+  {
+    "level": 39,
+    "title": "Architect of Fate",
+    "hp": "1.1438396227480498E+45",
+    "bonus": 374000
+  },
+  {
+    "level": 40,
+    "title": "One Before Time",
+    "hp": "5.7191981137402493E+48",
+    "bonus": 389000
+  },
+  {
+    "level": 41,
+    "title": "Judge Absolute",
+    "hp": "5.7191981137402488E+52",
+    "bonus": 404000
+  },
+  {
+    "level": 42,
+    "title": "Origin of Creation",
+    "hp": "5.7191981137402488E+56",
+    "bonus": 419000
+  },
+  {
+    "level": 43,
+    "title": "Closer of Infinity",
+    "hp": "5.7191981137402487E+60",
+    "bonus": 434000
+  },
+  {
+    "level": 44,
+    "title": "Source of Eternity",
+    "hp": "2.8595990568701243E+65",
+    "bonus": 449000
+  },
+  {
+    "level": 45,
+    "title": "Apex of Chaos",
+    "hp": "2.8595990568701242E+70",
+    "bonus": 464000
+  },
+  {
+    "level": 46,
+    "title": "Ender of Existence",
+    "hp": "2.8595990568701242E+75",
+    "bonus": 479000
+  },
+  {
+    "level": 47,
+    "title": "Transcender of Law  ",
+    "hp": "2.859599056870124E+80",
+    "bonus": 494000
+  },
+  {
+    "level": 48,
+    "title": "Eradicator of Causality  ",
+    "hp": "2.8595990568701241E+85",
+    "bonus": 509000
+  },
+  {
+    "level": 49,
+    "title": "Eraser of the Cosmos  ",
+    "hp": "2.8595990568701241E+90",
+    "bonus": 524000
+  },
+  {
+    "level": 50,
+    "title": "Transcender of All  ",
+    "hp": "2.8595990568701243E+95",
+    "bonus": 539000
+  },
+  {
+    "level": 51,
+    "title": "Indescribable Entity  ",
+    "hp": "5.7191981137402486E+100",
+    "bonus": 554000
+  },
+  {
+    "level": 52,
+    "title": "Nameless Ultimate Being",
+    "hp": "1.7157594341220745E+106",
+    "bonus": 569000
+  }
+]

@@ -1,0 +1,10 @@
+---
+import DataSources from "../../components/DataSources.astro";
+import Layout from "../../layouts/Layout.astro";
+import data from "../../data/trial-gate.json";
+import { formatNumber } from "../../utils/formatNumber";
+const fmt = (n: number) => n.toLocaleString("en-US");
+---
+<Layout title="Trial Gate"><header class="mb-6"><h1 class="text-2xl md:text-4xl font-bold mb-3">Trial Gate</h1><p class="text-muted mb-3">All promotion titles, boss HP and total ATK, HP & DEF bonuses. Raw HP is preserved alongside compact notation.</p></header><section class="bg-surface border border-border rounded-xl p-4 md:p-6"><div class="overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><thead class="text-muted border-b border-border"><tr><th class="text-left py-3 pr-4">Stage</th><th class="text-left py-3 pr-4">Title</th><th class="text-left py-3 pr-4">Boss HP</th><th class="text-left py-3 pr-4">Raw boss HP</th><th class="text-left py-3 pr-4">Total bonus</th><th class="text-left py-3 pr-4">Increase</th></tr></thead><tbody>{data.map((r,i) => <tr class="border-b border-border"><td class="py-3 pr-4">{r.level}</td><td class="pr-4">{r.title}</td><td class="pr-4">{formatNumber(r.hp)}</td><td class="pr-4 font-mono text-xs">{r.hp}</td><td class="pr-4 text-accent">+{fmt(r.bonus)}%</td><td class="pr-4">+{fmt(r.bonus-(data[i-1]?.bonus ?? 0))}%</td></tr>)}</tbody></table></div></section><p class="text-xs text-muted mt-6">Sources: TB_DungeonGate, TB_Localize. Increase is in percentage points; compact suffixes beyond Y are inferred. · Game version 1.7.3</p>
+    <DataSources sources={["TB_DungeonGate", "TB_Localize"]} method={"Boss HP and total ATK, HP and DEF bonuses come from the gate table. English promotion titles are matched by localization key. Bonus increase is the difference from the previous title, in percentage points."} limitations={"Compact HP is formatted for readability; raw HP is also shown. Number abbreviations beyond ZZ haven't been confirmed yet."} />
+</Layout>

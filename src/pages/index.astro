@@ -4,6 +4,11 @@ import Layout from "../layouts/Layout.astro";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const tools = [
+    { name: "Skill Enhancement", description: "Browse all skills, enhancement multipliers and material costs.", href: "/data/skills", enabled: true },
+    {"name": "Player Experience", "description": "Full profile XP table and interactive charts.", "href": "/data/experience", "enabled": true},
+    {"name": "Twin Blade Assault", "description": "Full skill and Master upgrade progression.", "href": "/data/sword-mastery", "enabled": true},
+    {"name": "Trial Gate", "description": "Promotion titles, boss HP and stat bonuses.", "href": "/data/trial-gate", "enabled": true},
+    {"name": "Totem Amplification", "description": "Slot enhancement and damage amplification values.", "href": "/data/totem-amplification", "enabled": true},
     {
         name: "Gear Rarity",
         description: "Explore equipment drop rates across all 100 card levels.",
@@ -23,10 +28,16 @@ const tools = [
         enabled: true
     },
     {
-        name: "Rewards",
-        description: "Explore available rewards and gameplay resources.",
-        href: "/database/rewards",
-        enabled: false,
+        name: "Awakening Simulator",
+        description: "Simulate awakening rolls, reset strategies and resource costs.",
+        href: "/calculators/awakening",
+        enabled: true,
+    },
+    {
+        name: "Spirit Battle",
+        description: "Compare skill combinations and optimize your build for weekly elemental weaknesses.",
+        href: "/calculators/spirit-battle",
+        enabled: false
     },
 ];
 ---
@@ -44,18 +55,19 @@ const tools = [
 
         <p class="text-muted max-w-2xl leading-relaxed">
             Current datamine as of December 10, 2026.
-            Extracted game data and calculators.
+            Extracted game data, calculators and simulators.
         </p>
     </header>
 
-    <section>
+    {["Calculators", "Simulators", "Data"].map(category => (
+    <section class="mb-8">
         <h2 class="text-xl font-semibold mb-4 md:mb-5">
-            Available Data & Tools
+            {category}
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
 
-            {tools.filter(tool => tool.enabled).map((tool) => (
+            {tools.filter(tool => tool.enabled && (tool.href.startsWith("/data/") ? "Data" : tool.name === "Awakening Simulator" ? "Simulators" : "Calculators") === category).map((tool) => (
                 <article class:list={[
                     "bg-surface border border-border rounded-xl p-4 md:p-6 transition-colors flex flex-col",
                     tool.enabled ? "hover:border-accent/50" : "opacity-60"
@@ -74,7 +86,7 @@ const tools = [
                             href={`${base}${tool.href}/`}
                             class="text-sm font-semibold text-accent hover:underline max-md:min-h-11 max-md:flex max-md:items-center"
                         >
-                            Open calculator →
+                            {category === "Data" ? "View data" : category === "Simulators" ? "Open simulator" : "Open calculator"} →
                         </a>
                     ) : (
                         <span class="text-xs text-muted">
@@ -85,7 +97,7 @@ const tools = [
                 </article>
             ))}
 
-            <div class="bg-surface border border-dashed border-border rounded-xl p-4 md:p-6 opacity-60">
+            {category === "Calculators" && <div class="bg-surface border border-dashed border-border rounded-xl p-4 md:p-6 opacity-60">
                 <div class="text-3xl mb-4"></div>
 
                 <h2 class="text-xl font-semibold mb-2">
@@ -99,9 +111,10 @@ const tools = [
                 <span class="inline-block mt-4 text-sm text-muted">
                     Work in progress
                 </span>
-            </div>
+            </div>}
 
         </div>
     </section>
+    ))}
 
 </Layout>
